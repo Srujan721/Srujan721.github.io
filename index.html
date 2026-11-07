@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Pages: the script at the end of this file shows one page at a time (Home and About together, then one
+         page per section). This line only notes that it will run, so the other sections are not shown first. -->
+    <script>(function(d){var h=location.hash.slice(1);d.classList.add('pg');if(h&&h!=='home'&&h!=='about'&&h!=='main')d.classList.add('pg-deep')})(document.documentElement)</script>
     <link rel="canonical" href="https://srujan721.github.io/">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -211,7 +214,7 @@
         .navbar.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.3)}
         .nav-container{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:68px}
         .nav-logo{font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:-0.3px}
-        .nav-logo span{color:var(--accent)}
+        .nav-logo .logo-dot{color:var(--accent)}
         .nav-links{display:flex;gap:4px}
         .nav-links a{color:var(--text-white);font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:var(--transition)}
         .nav-links a:hover,.nav-links a.active{background:rgba(59,130,246,0.15);color:var(--accent-on-dark)}
@@ -232,7 +235,7 @@
         .hero-content{text-align:center;position:relative;z-index:1;max-width:800px}
         .hero-avatar{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#6366F1);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:3rem;color:#fff;border:4px solid rgba(255,255,255,0.15);overflow:hidden}
         .hero-avatar img{width:100%;height:100%;object-fit:cover}
-        .hero h1{font-size:2.8rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-1px}
+        .hero h1{font-size:2.8rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-0.022em}
         .hero .tagline{font-size:1.15rem;color:#F0C44C;font-weight:500;margin-bottom:6px}
         .hero .sub-tagline{font-size:0.95rem;color:var(--text-white);opacity:0.7;margin-bottom:28px}
         .hero-badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}
@@ -767,6 +770,79 @@
         .exp-timeline::after{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),#6366F1);transform-origin:50% 0;transform:scaleY(var(--tl,0));opacity:0;transition:opacity .4s}
         .exp-timeline.tl-on::after{opacity:1}
         .exp-dot{z-index:1}
+
+        /* ========== PAGES ==========
+           The script shows one page at a time: Home and About together, then one page per section (see
+           "Pages" in the script). Until it has run only the first page is shown; without it, every section
+           is shown one after another, as before. */
+        html.pg:not(.pg-ready) main > section:not(#home):not(#about){display:none}
+        html.pg-deep:not(.pg-ready) main,html.pg-deep:not(.pg-ready) .footer{visibility:hidden;animation:pgShow 0s 3s forwards}
+        @keyframes pgShow{to{visibility:visible}}
+        main > section[hidden]{display:none!important}
+        .section.page-first{padding-top:calc(68px + 64px)}
+        @media(max-width:600px){.section.page-first{padding-top:calc(68px + 44px)}}
+        /* a change of page: this page slides out towards the side of the tab, the next one comes in from the other */
+        main,.footer{transition:opacity .23s ease-in,transform .23s ease-in}
+        html.pg-out main,html.pg-out .footer{opacity:0;transform:translate3d(-36px,0,0)}
+        html.pg-out.pg-back main,html.pg-out.pg-back .footer{transform:translate3d(36px,0,0)}
+        html.pg-out .mo-layer,html.pg-out .nav-dock{opacity:0;transition:opacity .2s}
+        html.pg-in main,html.pg-in .footer{opacity:0;transform:translate3d(44px,0,0);transition:none}
+        html.pg-in.pg-back main,html.pg-in.pg-back .footer{transform:translate3d(-44px,0,0)}
+        html.pg-arrive main,html.pg-arrive .footer{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+        /* Previous / Next page, at the end of each page */
+        .pager{max-width:1100px;margin:0 auto;padding:44px 24px 64px;display:flex;justify-content:space-between;gap:16px}
+        .pager a{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:calc(50% - 8px);padding:14px 22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);transition:var(--transition)}
+        .pager a:hover,.pager a:focus-visible{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+        .pager .pager-next{margin-left:auto;align-items:flex-end;text-align:right}
+        .pager small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light)}
+        .pager span{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:700;color:var(--primary)}
+        .pager i{color:var(--accent);font-size:.8rem}
+
+        /* ========== HOME → ABOUT: the photo and name move to the left of About ==========
+           Wide screens: About has two columns; the photo and name stay in the left one (it sticks below the
+           navbar) while About scrolls on the right. Phones: they move into the navbar. The script makes the
+           left column, the navbar copy and the travelling copies from the hero (see "Home → About"). */
+        .hero h1 .nm{display:inline-block;white-space:nowrap}
+        @media(max-width:359px){.hero h1{font-size:1.75rem}}
+        .about-side,.nav-dock,.mo-layer{display:none}
+        @media(min-width:900px){
+            html.side-on #about .about-layout{max-width:1200px;display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:clamp(40px,4.5vw,64px);align-items:start}
+            html.side-on .about-side{display:block;position:sticky;top:100px}
+        }
+        @media(min-width:900px) and (max-width:1199px){html.side-on .about-main .edu-grid{grid-template-columns:minmax(0,1fr)}}
+        .side-photo,.dock-photo,.mo-photo{border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--accent),#6366F1);border:4px solid rgba(255,255,255,0.15)}
+        .side-photo{width:220px;height:220px}
+        .side-photo picture,.dock-photo picture,.mo-photo picture{display:block;width:100%;height:100%}
+        .side-photo img,.dock-photo img,.mo-photo img{display:block;width:100%;height:100%;object-fit:cover}
+        .side-name{margin-top:26px;font-size:1.75rem;line-height:1.15;font-weight:800;letter-spacing:-0.022em;color:var(--primary)}
+        .side-name .nm,.dock-name .nm{display:block;width:max-content;white-space:nowrap}
+        .side-role{margin-top:14px;font-size:.95rem;line-height:1.5;font-weight:600;color:var(--gold-strong)}
+        .side-aff{margin-top:6px;font-size:.88rem;line-height:1.55;color:var(--text-light)}
+        @media(max-width:899px){
+            html.dock-on .nav-logo{position:relative;display:inline-block}
+            html.dock-on .nav-dock{display:flex;align-items:center;gap:10px;position:absolute;left:0;top:50%;height:44px;margin-top:-22px;pointer-events:none}
+        }
+        .dock-photo{flex:0 0 auto;width:38px;height:38px;border-width:1px}
+        .dock-name{font-size:.8rem;line-height:1.15;font-weight:800;letter-spacing:-0.022em;color:#fff}
+        .mo-layer{position:fixed;inset:0;z-index:1001;pointer-events:none;overflow:hidden}
+        html.mo-mid .mo-layer{display:block}
+        html.nav-open .mo-layer{visibility:hidden}
+        .mo-layer > *{position:absolute;left:0;top:0;transform-origin:0 0}   /* no will-change: text is redrawn sharp at each size */
+        .mo-name{font-weight:800;white-space:nowrap;color:#fff}
+        /* while the copies travel the originals give up their place, and the copies' destination waits */
+        html.mo-mid .hero-avatar,html.mo-end .hero-avatar{visibility:hidden}
+        html.mo-mid .hero h1,html.mo-end .hero h1{color:transparent}
+        html.mo-on:not(.mo-end) .side-photo,html.mo-on:not(.mo-end) .side-name,html.dock-on:not(.mo-end) .nav-dock{visibility:hidden}
+        @media(max-width:899px){html.dock-on.mo-end .logo-text{opacity:0}}
+        @media print{
+            html.pg main > section,main > section[hidden]{display:block!important}
+            main,.footer,.about-main{opacity:1!important;transform:none!important}
+            .pager,.mo-layer,.nav-dock,.about-side{display:none!important}
+            html.side-on #about .about-layout{display:block}
+            html.mo-mid .hero-avatar,html.mo-end .hero-avatar{visibility:visible}
+            html.mo-mid .hero h1,html.mo-end .hero h1{color:#0D1620!important}
+            .hero .tagline,.hero .sub-tagline,.hero-badges{opacity:1!important;visibility:visible!important}
+        }
     </style>
 </head>
 <body>
@@ -779,7 +855,7 @@
      ============================================================== -->
 <nav class="navbar" id="navbar">
     <div class="nav-container">
-        <a href="#home" class="nav-logo">S<span>.</span> Chalavadi</a>
+        <a href="#home" class="nav-logo"><span class="logo-text">S<span class="logo-dot">.</span> Chalavadi</span></a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
             <i class="fas fa-bars"></i>
         </button>
@@ -804,6 +880,7 @@
      HERO SECTION
      - To change photo: replace images/photo.png (same name, PNG format) and run "python tools/optimize_images.py"
      - To update badges: edit the hero-badge spans below
+     - The name is written in two parts (class="nm"): they become two lines on phones and in the About column
      ============================================================== -->
 <section class="hero" id="home">
     <canvas class="hero-contours" aria-hidden="true"></canvas>
@@ -816,7 +893,7 @@
             </picture>
         </div>
         <div class="hero-text">
-            <h1>Dr. Sai Srujan Kumar Chalavadi</h1>
+            <h1><span class="nm">Dr. Sai Srujan</span> <span class="nm">Kumar Chalavadi</span></h1>
             <p class="tagline">Researcher in Rock Mechanics and Earthquake Engineering</p>
             <p class="sub-tagline">Research Associate - III · Indian Institute of Technology, Roorkee</p>
 
@@ -898,11 +975,16 @@
 <!-- ==============================================================
      ABOUT SECTION
      Contains: Bio, Research Interests, Education.
+     Shown on the first page together with Home (data-page="home"); every other section is a page of its own.
      Software (DARTS, MIDAS GTS NX, MATLAB, Python) and languages are mentioned in the bio;
      Professional Memberships are in the Research section.
      ============================================================== -->
-<section class="section section-alt" id="about">
-    <div class="container">
+<section class="section section-alt" id="about" data-page="home">
+    <div class="container about-layout">
+        <!-- Left column on wide screens: as the page is scrolled from Home to About, the photo and name
+             move here from the hero. The script fills it from the hero, so nothing here needs editing. -->
+        <aside class="about-side" aria-hidden="true"></aside>
+        <div class="about-main">
         <div class="fade-in">
             <div class="section-divider"></div>
             <h2 class="section-title">About</h2>
@@ -1038,6 +1120,7 @@
             </div><!-- /edu-grid -->
         </div>
 
+        </div><!-- /about-main -->
     </div>
 </section>
 
@@ -2122,6 +2205,7 @@
 
         function setMenu(open) {
             navLinks.classList.toggle('open', open);
+            root.classList.toggle('nav-open', open);
             navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             toggleIcon.classList.toggle('fa-bars', !open);
             toggleIcon.classList.toggle('fa-xmark', open);
@@ -2180,7 +2264,7 @@
             // Fallback for browsers without IntersectionObserver
             const line = window.innerHeight * 0.45;
             let id = bandId;
-            sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) id = s.id; });
+            sections.forEach((s) => { if (!s.hidden && s.getBoundingClientRect().top <= line) id = s.id; });
             return id;
         }
 
@@ -2193,7 +2277,10 @@
             scrollTopBtn.classList.toggle('show', y > 500);
             const atBottom = max > 0 && max - y < 8;
             // while the navbar is taking the page to a section, its tab stays highlighted
-            if (!navTarget) setActive(atBottom ? sections[sections.length - 1].id : (hasIO ? bandId : sectionAtReadingLine()));
+            if (!navTarget) {
+                const shown = sections.filter((s) => !s.hidden);   // the sections of the page on screen
+                setActive(atBottom && shown.length ? shown[shown.length - 1].id : (hasIO ? bandId : sectionAtReadingLine()));
+            }
         }
 
         window.addEventListener('scroll', () => {
@@ -2471,6 +2558,7 @@
         });
 
         // ===== Section transitions (navbar tabs, hero buttons, back-to-top) =====
+        // (Within a page. A link to a section on another page changes the page instead: see "Pages".)
         // The browser's own smooth scroll races through every section in between and uses up their
         // entrance animations out of sight. Instead:
         // - a long move fades the page out (0.17 s), jumps to just before the destination, then glides
@@ -2491,6 +2579,7 @@
             for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
             return Math.max(0, Math.min(max, Math.round(top - navOffset())));
         };
+        let sectionY = (el) => yOf(el);   // About has its own resting place on wide screens (see "Home → About")
         const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
         const heroParts = Array.from(document.querySelectorAll('.hero-avatar, .hero h1, .hero .tagline, .hero .sub-tagline, .hero-badge, .hero-buttons, .hero-social a'));
         const replayHero = () => {   // restart the page-load entrance of the photo and name
@@ -2533,7 +2622,7 @@
             setActive(target.id);
             move = { target, frame: 0 };
             root.style.scrollBehavior = 'auto';   // the steps below are placed exactly, not smoothed again
-            const from = window.scrollY, to = yOf(target), dist = Math.abs(to - from), vh = window.innerHeight;
+            const from = window.scrollY, to = sectionY(target), dist = Math.abs(to - from), vh = window.innerHeight;
             if (reduceMotion || dist < 4) {
                 window.scrollTo(0, to);
                 stopMove(true);
@@ -2577,13 +2666,378 @@
             const target = id && document.getElementById(id);
             if (!target) return;
             e.preventDefault();
-            goToSection(target);
+            openTarget(target, true);   // on another page: change page; on this page: scroll (see "Pages")
         });
-        scrollTopBtn.addEventListener('click', () => goToSection(document.getElementById('home') || document.body));
+        scrollTopBtn.addEventListener('click', () => goToSection(sections.find((s) => !s.hidden) || document.body));
         // the reader's own scrolling or clicking takes over at once
         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) => {
             window.addEventListener(type, () => { if (move) stopMove(false); }, { passive: true });
         });
+
+
+        // ===== Pages: one page at a time =====
+        // Home and About form the first page; every other section is a page of its own (a section joins
+        // another page with data-page="id of that page's first section", as About does with data-page="home").
+        // A tab, button or link to a section on another page slides the current page out and the next one
+        // in, starting at its top; a link to a place on the same page scrolls there as before. The address
+        // shows the page (#research, #software, ...), so links shared earlier still open the right page, and
+        // the browser's Back button returns to the previous page. "Previous / Next" links close each page.
+        // Without the script every section is shown, one after another, as before.
+        const mainEl = document.getElementById('main');
+        const pageOf = (sec) => (sec ? sec.getAttribute('data-page') || sec.id : '');
+        const pageIds = [];
+        sections.forEach((s) => { if (pageIds.indexOf(pageOf(s)) < 0) pageIds.push(pageOf(s)); });
+        const sectionsOf = (pid) => sections.filter((s) => pageOf(s) === pid);
+        const sectionOf = (el) => (el && el.closest ? el.closest('main > section[id]') : null);
+        const labelOf = (id) => {   // the tab's own wording, e.g. "Beyond Research"
+            const a = navItems.find((x) => x.getAttribute('href') === '#' + id);
+            return a ? a.textContent.trim() : id;
+        };
+        const firstTitle = document.title;
+        const siteName = firstTitle.split(' | ')[0];
+        let page = '';
+        let switching = null;   // { pid, target, phase, timer } while the page is changing
+
+        const addressOf = (el) => {   // the first page's top has the plain address; anything else #id
+            const id = el && el.id && el !== sections[0] ? el.id : '';
+            return location.pathname + location.search + (id ? '#' + id : '');
+        };
+        const focusOn = (el) => {
+            if (!el || !el.focus) return;
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+            el.focus({ preventScroll: true });
+        };
+
+        const pager = document.createElement('nav');
+        pager.className = 'pager';
+        pager.setAttribute('aria-label', 'Previous and next page');
+        if (mainEl) mainEl.appendChild(pager);
+        const pagerLink = (pid, next) => {
+            const secs = sectionsOf(pid);
+            const sec = next ? secs[0] : secs[secs.length - 1];   // going back to the first page lands on About
+            const a = document.createElement('a');
+            a.className = next ? 'pager-next' : 'pager-prev';
+            a.href = '#' + sec.id;
+            const small = document.createElement('small');
+            small.textContent = next ? 'Next' : 'Previous';
+            const label = document.createElement('span');
+            const icon = document.createElement('i');
+            icon.className = 'fas ' + (next ? 'fa-chevron-right' : 'fa-chevron-left');
+            icon.setAttribute('aria-hidden', 'true');
+            if (next) label.append(labelOf(sec.id), icon); else label.append(icon, labelOf(sec.id));
+            a.append(small, label);
+            return a;
+        };
+
+        function setPage(pid, target) {   // show the sections of page pid, hide the others
+            const secs = sectionsOf(pid);
+            sections.forEach((s) => {
+                s.hidden = pageOf(s) !== pid;
+                s.classList.toggle('page-first', s === secs[0] && pid !== pageIds[0]);
+            });
+            page = pid;
+            const sec = sectionOf(target) || secs[0];
+            if (sec) bandId = sec.id;
+            document.title = pid === pageIds[0] ? firstTitle : labelOf(secs[0].id) + ' | ' + siteName;
+            const i = pageIds.indexOf(pid);
+            pager.textContent = '';
+            if (i > 0) pager.append(pagerLink(pageIds[i - 1], false));
+            if (i < pageIds.length - 1) pager.append(pagerLink(pageIds[i + 1], true));
+        }
+
+        function arrive(target) {   // after a change of page: place the reader, refresh what follows the scroll
+            const secs = sectionsOf(page);
+            const sec = sectionOf(target) || secs[0];
+            window.dispatchEvent(new Event('site:page'));   // parts that measure themselves (hero drawing, About column)
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, target && target !== secs[0] ? sectionY(target) : 0);
+            root.style.scrollBehavior = '';
+            if (sec) setActive(sec.id);
+            window.dispatchEvent(new Event('scroll'));
+        }
+
+        function openPage(pid, target, push) {
+            stopMove(false);
+            setMenu(false);
+            if (push) history.pushState(null, '', addressOf(target || sectionsOf(pid)[0]));
+            if (switching && switching.phase === 'out') {   // still leaving: only the destination changes
+                switching.pid = pid;
+                switching.target = target;
+                return;
+            }
+            if (switching) { clearTimeout(switching.timer); root.classList.remove('pg-arrive', 'pg-back'); switching = null; }
+            const back = pageIds.indexOf(pid) < pageIds.indexOf(page);
+            const swap = (s) => {
+                setPage(s.pid, s.target);
+                sectionsOf(s.pid).forEach((sec) => rewindReveals(sec));
+                holdReveals = true;
+                if (s.pid === pageIds[0] && (!s.target || s.target === sections[0])) replayHero();
+                arrive(s.target);
+            };
+            if (reduceMotion) {
+                swap({ pid, target });
+                releaseReveals();
+                focusOn(target || sectionsOf(pid)[0]);
+                return;
+            }
+            switching = { pid, target, phase: 'out', timer: 0 };
+            root.classList.toggle('pg-back', back);
+            root.classList.add('pg-out');
+            switching.timer = setTimeout(() => {
+                const s = switching;
+                s.phase = 'in';
+                swap(s);
+                root.classList.remove('pg-out');
+                root.classList.add('pg-in');      // the new page waits, unseen, on the side it comes from
+                void root.offsetHeight;
+                root.classList.remove('pg-in');
+                root.classList.add('pg-arrive');  // ... and slides in
+                releaseReveals();
+                focusOn(s.target || sectionsOf(s.pid)[0]);
+                s.timer = setTimeout(() => { root.classList.remove('pg-arrive', 'pg-back'); switching = null; }, 620);
+            }, 230);
+        }
+
+        function openTarget(target, push) {   // a link was followed: another page, or a place on this one
+            const sec = sectionOf(target);
+            const pid = sec ? pageOf(sec) : page;
+            if (pid !== page) { openPage(pid, target, push); return; }
+            if (push) history.replaceState(null, '', addressOf(target));
+            goToSection(target);
+        }
+
+        const fromAddress = () => {
+            let id = '';
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { id = ''; }
+            return (id && document.getElementById(id)) || null;
+        };
+        window.addEventListener('popstate', () => {   // Back / Forward, or an address typed with #...
+            const el = fromAddress();
+            const sec = sectionOf(el);
+            const pid = el ? (sec ? pageOf(sec) : page) : pageIds[0];
+            if (pid !== page) openPage(pid, el, false);
+            else goToSection(el || sections[0]);
+        });
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+        // ===== Home → About: the photo and name move to the left of About as the page scrolls =====
+        // Wide screens (900 px and up): About gets a left column (photo, name, role and institute, copied
+        // here from the hero) that stays below the navbar while About scrolls on the right. Scrolling from
+        // Home to About carries the hero photo and name into that column, in step with the scroll, while the
+        // rest of the hero fades and About comes in from the right; scrolling back up returns them. Phones:
+        // the photo and name move into the navbar instead. With "reduce motion" set, the column is simply
+        // there and nothing moves. Only copies travel (in .mo-layer); the originals stay where they are.
+        (function () {
+            const hero = sections[0];
+            const about = document.getElementById('about');
+            const avatar = hero && hero.querySelector('.hero-avatar');
+            const heroName = hero && hero.querySelector('h1');
+            const parts = heroName ? Array.from(heroName.querySelectorAll('.nm')) : [];
+            const side = about && about.querySelector('.about-side');
+            const aboutMain = about && about.querySelector('.about-main');
+            const logo = document.querySelector('.nav-logo');
+            const logoText = logo && logo.querySelector('.logo-text');
+            if (!avatar || !avatar.querySelector('picture') || parts.length !== 2 || !side || !aboutMain || !logo) return;
+
+            const make = (tag, cls, kids) => {
+                const n = document.createElement(tag);
+                if (cls) n.className = cls;
+                (kids || []).forEach((k) => n.append(k));
+                return n;
+            };
+            const photo = (cls, sizes) => {   // a copy of the hero photo (the same image files)
+                const pic = avatar.querySelector('picture').cloneNode(true);
+                pic.querySelectorAll('img').forEach((i) => { i.alt = ''; i.removeAttribute('fetchpriority'); });
+                if (sizes) pic.querySelectorAll('source').forEach((s) => s.setAttribute('sizes', sizes));
+                return make('div', cls, [pic]);
+            };
+            const name = (tag, cls) => make(tag, cls, parts.map((p) => make('span', 'nm', [p.textContent])));
+            const textOf = (sel) => { const n = hero.querySelector(sel); return n ? n.textContent.trim() : ''; };
+
+            side.append(photo('side-photo'), name('p', 'side-name'),
+                make('p', 'side-role', [textOf('.tagline')]), make('p', 'side-aff', [textOf('.sub-tagline')]));
+            root.classList.add('side-on');
+            if (reduceMotion) return;
+
+            const dock = make('span', 'nav-dock', [photo('dock-photo'), name('span', 'dock-name')]);   // same image file as the travelling copy
+            dock.setAttribute('aria-hidden', 'true');
+            logo.append(dock);
+            const layer = make('div', 'mo-layer', [photo('mo-photo'),
+                make('span', 'mo-name', [parts[0].textContent]), make('span', 'mo-name', [parts[1].textContent])]);
+            layer.setAttribute('aria-hidden', 'true');
+            document.body.append(layer);
+            const actorPhoto = layer.children[0];
+            const actorNames = [layer.children[1], layer.children[2]];
+            root.classList.add('mo-on', 'dock-on');
+
+            const sidePhoto = side.querySelector('.side-photo');
+            const sideNames = Array.from(side.querySelectorAll('.side-name .nm'));
+            const sideExtras = Array.from(side.querySelectorAll('.side-role, .side-aff'));
+            const dockPhoto = dock.querySelector('.dock-photo');
+            const dockNames = Array.from(dock.querySelectorAll('.nm'));
+            const heroText = hero.querySelector('.hero-text');
+            const band = hero.querySelector('.hero-band');
+            const wideMQ = window.matchMedia('(min-width: 900px)');
+            const box = (n) => {   // layout box in page coordinates (the entrance animations' shifts ignored)
+                let x = 0, y = 0;
+                for (let m = n; m; m = m.offsetParent) { x += m.offsetLeft; y += m.offsetTop; }
+                return { x, y, w: n.offsetWidth, h: n.offsetHeight };
+            };
+            const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
+            const smooth = (t) => t * t * (3 - 2 * t);
+            const INK = [13, 22, 32];   // --primary: the name's colour in the About column
+            let M = null;      // where the photo and name start and end, or null while the first page is not shown
+            let state = '';
+            let frame = 0;
+
+            const clear = () => {
+                if (heroText) { heroText.style.opacity = ''; heroText.style.transform = ''; heroText.style.visibility = ''; }
+                sideExtras.forEach((n) => { n.style.opacity = ''; });
+                aboutMain.style.opacity = '';
+                aboutMain.style.transform = '';
+                if (logoText) logoText.style.opacity = '';
+                handOver(0);
+            };
+            const handOver = (h) => {   // phones: the navbar copy fades in over the travelling one (same place)
+                dock.style.visibility = h > 0 ? 'visible' : '';
+                dock.style.opacity = h > 0 ? h.toFixed(3) : '';
+                layer.style.opacity = h > 0 ? (1 - h).toFixed(3) : '';
+            };
+            const setState = (s) => {   // start: hero; mid: the copies travel; end: the column (or navbar)
+                if (s === state) return;
+                state = s;
+                root.classList.toggle('mo-mid', s === 'mid');
+                root.classList.toggle('mo-end', s === 'end');
+            };
+            const measure = () => {
+                clear();
+                M = null;
+                if (page !== pageIds[0] || !hero.offsetHeight) { setState('start'); return; }
+                const wide = wideMQ.matches;
+                const S = { photo: box(avatar), names: parts.map(box) };
+                let E, y1, edge = 0;
+                if (wide) {
+                    const top = parseFloat(getComputedStyle(side).top) || 0;
+                    side.style.position = 'static';   // where the column starts, before it sticks
+                    const sb = box(side);
+                    const stuck = (n) => { const b = box(n); return { x: b.x, y: top + b.y - sb.y, w: b.w, h: b.h }; };
+                    E = { photo: stuck(sidePhoto), names: sideNames.map(stuck) };
+                    side.style.position = '';
+                    y1 = sb.y - top;                  // the scroll at which the column sticks: the move ends there
+                    if (band) {                       // the hill's ground line, where the dark hero gives way to light
+                        const r = band.getBoundingClientRect();
+                        const k = Math.max(r.width / 1440, r.height / 190);
+                        edge = r.top + window.scrollY + r.height - (190 - 152) * k;
+                    }
+                } else {
+                    const rect = (n) => { const r = n.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+                    E = { photo: rect(dockPhoto), names: dockNames.map(rect) };   // the navbar never moves: exact places
+                    const last = S.names[S.names.length - 1];
+                    y1 = Math.max(160, last.y + last.h - navbar.offsetHeight);   // as the name would pass under the navbar
+                }
+                if (!(y1 > 0) || !S.photo.w || !E.photo.w) { setState('start'); return; }
+                const cs = getComputedStyle(heroName);
+                actorNames.forEach((n) => {
+                    n.style.fontSize = cs.fontSize;
+                    n.style.lineHeight = cs.lineHeight;
+                    n.style.letterSpacing = cs.letterSpacing;
+                });
+                actorPhoto.style.width = S.photo.w + 'px';
+                actorPhoto.style.height = S.photo.h + 'px';
+                // the name goes from one line (beside the photo) to two lines: its second part then wraps
+                const [sA, sB] = S.names, [eA, eB] = E.names;
+                const wrap = Math.abs(sB.y - sA.y) < sA.h / 2 && eB.y - eA.y > eA.h / 2;
+                M = { wide, S, E, y1, edge, wrap };
+            };
+            const put = (n, x, y, k) => {
+                n.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+            };
+            const update = () => {
+                frame = 0;
+                if (!M) return;
+                const y = window.scrollY;
+                const p = clamp01(y / M.y1);
+                setState(p <= 0 ? 'start' : p >= 1 ? 'end' : 'mid');
+                if (state === 'mid') {
+                    // phones: the start places scroll with the page, so the hero text below keeps its distance,
+                    // and the photo leads the name into the navbar
+                    const lift = M.wide ? 0 : y;
+                    const ps = M.S.photo, pe = M.E.photo, tp = smooth(M.wide ? p : clamp01(p / 0.8));
+                    put(actorPhoto, ps.x + (pe.x - ps.x) * tp, ps.y - lift + (pe.y - ps.y + lift) * tp, (ps.w + (pe.w - ps.w) * tp) / ps.w);
+                    // The name. Wide screens: it is in place 60% of the way, before About's heading comes up beside
+                    // it; its first line goes down past the photo, then left, and the second wraps under the first.
+                    const [sA, sB] = M.S.names, [eA, eB] = M.E.names;
+                    const t = M.wide ? smooth(clamp01((p - 0.05) / 0.55)) : smooth(p);
+                    const k = (sA.w + (eA.w - sA.w) * t) / sA.w;   // both lines shrink alike
+                    const ty = M.wide ? smooth(clamp01(t / 0.6)) : t, tx = M.wide ? smooth(clamp01((t - 0.4) / 0.6)) : t;
+                    const xA = sA.x + (eA.x - sA.x) * tx, yA = sA.y - lift + (eA.y - sA.y + lift) * ty;
+                    let xB, yB;
+                    if (M.wrap) {   // B drops one line while still after A, then slides under it
+                        const drop = smooth(clamp01(t / 0.45)), slide = smooth(clamp01((t - 0.45) / 0.55));
+                        xB = xA + (sB.x - sA.x) * k * (1 - slide) + (eB.x - eA.x) * slide;
+                        yB = yA + (sB.y - sA.y) * (1 - drop) + (sA.h + (eB.y - eA.y - sA.h) * t) * drop;
+                    } else {        // already two lines: B keeps its place under A
+                        xB = xA + (sB.x - sA.x) + (eB.x - eA.x - (sB.x - sA.x)) * t;
+                        yB = yA + (sB.y - sA.y) + (eB.y - eA.y - (sB.y - sA.y)) * t;
+                    }
+                    put(actorNames[0], xA, yA, k);
+                    put(actorNames[1], xB, yB, k);
+                    if (M.wide) {   // white over the dark hero, dark blue over About's light background
+                        [[yA, actorNames[0]], [yB, actorNames[1]]].forEach(([top, n]) => {
+                            const c = clamp01((top + sA.h * k / 2 - (M.edge - y)) / 40 + 0.5);
+                            n.style.color = 'rgb(' + INK.map((v) => Math.round(255 + (v - 255) * c)).join(',') + ')';
+                        });
+                    } else {
+                        actorNames.forEach((n) => { n.style.color = ''; });
+                    }
+                }
+                // phones, last stretch: hand over to the navbar copy by fading, so the swap cannot be seen
+                handOver(state === 'mid' && !M.wide ? smooth(clamp01((p - 0.88) / 0.12)) : 0);
+                if (M.wide && heroText) {
+                    // the rest of the hero text dissolves where it stands (scrolling, it would rise into the name)
+                    const f = 1 - smooth(clamp01(p / 0.18));
+                    heroText.style.opacity = f < 1 ? f.toFixed(3) : '';
+                    heroText.style.transform = f < 1 && f > 0 ? 'translate3d(0,' + y.toFixed(1) + 'px,0)' : '';
+                    heroText.style.visibility = f <= 0 ? 'hidden' : '';
+                    const a = smooth(clamp01((p - 0.12) / 0.6));      // About comes in from the right
+                    aboutMain.style.opacity = a < 1 ? a.toFixed(3) : '';
+                    aboutMain.style.transform = a < 1 ? 'translate3d(' + (56 * (1 - a)).toFixed(1) + 'px,0,0)' : '';
+                    const x = smooth(clamp01((p - 0.75) / 0.25));     // role and institute settle in last
+                    sideExtras.forEach((n) => { n.style.opacity = x < 1 ? x.toFixed(3) : ''; });
+                } else if (logoText) {
+                    const f = 1 - smooth(clamp01((p - 0.1) / 0.35));  // the navbar's "S. Chalavadi" makes way first
+                    logoText.style.opacity = f < 1 ? f.toFixed(3) : '';
+                }
+            };
+            const remeasure = () => {
+                const at = M && M.wide && Math.abs(window.scrollY - M.y1) < 2 ? M.y1 : -1;   // resting at About?
+                measure();
+                if (at >= 0 && M && M.wide && Math.abs(M.y1 - at) >= 1) {   // then stay at About
+                    root.style.scrollBehavior = 'auto';
+                    window.scrollTo(0, Math.round(M.y1));
+                    root.style.scrollBehavior = '';
+                }
+                update();
+            };
+            window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+            let resizeTimer = 0;
+            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(remeasure, 120); });
+            window.addEventListener('site:page', remeasure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+            sectionY = (el) => (el === about && M && M.wide ? Math.round(M.y1) : yOf(el));
+        })();
+
+        // The visit starts on the page its address names (the first page when it names none)
+        (function () {
+            const el = fromAddress();
+            const sec = sectionOf(el);
+            const pid = el && sec ? pageOf(sec) : pageIds[0];
+            setPage(pid, el);
+            root.classList.add('pg-ready');
+            if (pid !== pageIds[0]) sectionsOf(pid).forEach((s) => rewindReveals(s));
+            arrive(el && el !== sections[0] ? el : null);
+            releaseReveals();
+        })();
 
         // ===== DARTS Feedback Form (Formspree AJAX submission) =====
         const fbForm = document.getElementById('feedbackForm');
@@ -3116,7 +3570,8 @@
             };
 
             const plot = () => {
-                if (!build()) return;
+                // hero not shown (the visit started on another page): plot when the first page is shown
+                if (!build()) { window.addEventListener('site:page', plot, { once: true }); return; }
                 contour.classList.add('drawn');
                 const start = performance.now(), dur = 1600;
                 const tick = (now) => {
