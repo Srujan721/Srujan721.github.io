@@ -1,0 +1,66 @@
+# Citations: once a week, read the Google Scholar profile page and update assets/scholar/scholar.json
+# (the "Citations" card beside Research) with tools/build_scholar.py; also right after a saved copy of
+# the profile page is uploaded to scholar/ (see scholar/README.md). Commits only when the figures changed
+# (or, unchanged, once every four weeks to refresh their date). Runs are listed under the "Actions" tab.
+# GitHub pauses scheduled workflows in a public repository after 60 days without activity in it; this
+# one can then be switched on again on its page under "Actions".
+name: Scholar citations
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'    # Mondays 03:23 UTC
+  push:
+    branches: [main]
+    paths:
+      - 'scholar/**'
+      - 'tools/build_scholar.py'
+      - '.github/workflows/scholar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scholar
+  cancel-in-progress: false
+
+jobs:
+  citations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      # Python's standard library only; the runner's own Python is enough
+      - name: Read the Google Scholar profile
+        run: python3 tools/build_scholar.py
+
+      - name: Commit the results
+        id: commit
+        run: |
+          git add -A assets/scholar
+          if git diff --cached --quiet; then
+            echo "The citation figures are already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Citations: update figures from Google Scholar"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      # Pages normally rebuilds on its own after the push; this request makes sure it does.
+      - name: Ask GitHub Pages to rebuild
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds" --silent
