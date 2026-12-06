@@ -1,10 +1,10 @@
 # Citations from Google Scholar
 
-The **Citations** card beside **Research** on <https://srujan721.github.io/#research> (citations, h-index, i10-index and the chart) shows the figures of the Google Scholar profile <https://scholar.google.com/citations?user=x21rKZAAAAAJ&hl=en>. They are kept in `assets/scholar/scholar.json`, which `tools/build_scholar.py` writes from the profile page.
+The **Citations** card beside the **Research** heading on <https://srujan721.github.io/#research> (citations, h-index and i10-index) shows the figures of the Google Scholar profile <https://scholar.google.com/citations?user=x21rKZAAAAAJ&hl=en>. They are kept in `assets/scholar/scholar.json`, which `tools/build_scholar.py` writes from the profile page.
 
 ## Automatic updates
 
-Every Monday a GitHub Action (`.github/workflows/scholar.yml`) reads the profile page and updates the card when the figures have changed. Google Scholar does not always answer automated requests: it may reply with a check page ("Verifying your request…") or refuse. The run then leaves the card as it is and says so on its summary page under the repository's **Actions** tab. To run it at once: **Actions → Scholar citations → Run workflow**.
+Every Monday a GitHub Action (`.github/workflows/scholar.yml`) reads the profile page and updates the card when the figures have changed. Google Scholar does not always answer automated requests: it may reply with a check page ("Verifying your request…") or refuse. The run then leaves the card as it is and says so on its summary page under the repository's **Actions** tab. The first run, in December 2026, was refused (403 Forbidden), so updating by hand (below) may well be the usual route. To run the Action at once: **Actions → Scholar citations → Run workflow**.
 
 ## Update by hand
 
@@ -16,9 +16,9 @@ When the automatic update is refused, or to update at once:
 
 Within a few minutes the Action reads the saved page, and the card shows the figures with the date of the upload. Each saved page is read once; later runs go back to reading the profile itself. If the file cannot be read (for example, the check page was saved instead of the profile), the run stops with a message under **Actions** and the card keeps its figures. The files in this folder are not published on the website.
 
-## The chart
+## What the site shows
 
-When Google Scholar includes its citations-per-year chart on the profile page, the card shows citations per year. Scholar does not show that chart on this profile at present (December 2026), so the card charts citations by publication: each cited work, with a link to the works that cite it on Google Scholar.
+The card shows the citations, h-index and i10-index (all years), and the date they were read. Once the citations reach 16 in all, each cited paper in **Publications** also shows its own count beside its link, "Cited by N", which opens the works that cite it on Google Scholar. Papers are matched to Scholar by title; capitals, punctuation and British or American spelling (behaviour, behavior) do not matter, but a title worded differently on the site and on Scholar shows no count. When Scholar lists a paper twice, the larger count is shown. The threshold is `PER_PAPER` in the Citations part of the script in `index.html`.
 
 ## Notes
 
