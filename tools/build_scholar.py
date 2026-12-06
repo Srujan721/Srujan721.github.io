@@ -3,8 +3,9 @@
 The figures are read from the Google Scholar profile page, the same page a visitor sees:
   - the "Cited by" table: citations, h-index and i10-index, all-time and since <year>;
   - the citations-per-year chart, when Scholar includes one on the profile page (it does not for
-    every profile; the site then charts citations by publication instead);
-  - each publication's "Cited by" count and the link to the works that cite it.
+    every profile; kept in the file, not shown on the site at present);
+  - each publication's "Cited by" count and the link to the works that cite it (shown beside each
+    paper in Publications once the citations reach 16 in all).
 
 Two ways to bring the figures up to date:
   - Automatic: .github/workflows/scholar.yml runs this once a week and fetches the profile page.
