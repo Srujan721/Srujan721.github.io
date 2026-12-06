@@ -4,7 +4,7 @@ The **Citations** card beside the **Research** heading on <https://srujan721.git
 
 ## Automatic updates
 
-Every Monday a GitHub Action (`.github/workflows/scholar.yml`) reads the profile page and updates the card when the figures have changed. Google Scholar does not always answer automated requests: it may reply with a check page ("Verifying your request…") or refuse. The run then leaves the card as it is and says so on its summary page under the repository's **Actions** tab. The first run, in December 2026, was refused (403 Forbidden), so updating by hand (below) may well be the usual route. To run the Action at once: **Actions → Scholar citations → Run workflow**.
+Every Monday a GitHub Action (`.github/workflows/scholar.yml`) reads the profile page and updates the card when the figures have changed. Google Scholar does not always answer automated requests: it may reply with a check page ("Verifying your request…") or refuse. The run then leaves the card as it is and says so on its summary page under the repository's **Actions** tab. Of the first two runs, in December 2026, one was refused (403 Forbidden) and one read the page: refusals come and go. If they persist, update by hand (below). To run the Action at once: **Actions → Scholar citations → Run workflow**.
 
 ## Update by hand
 
