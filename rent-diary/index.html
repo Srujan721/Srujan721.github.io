@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rent Diary">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<title>Rent &amp; EMI Diary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<main id="view"></main>
+<nav id="tabs">
+  <button data-act="tab" data-tab="home"><span class="ic">🏠</span>Home</button>
+  <button data-act="tab" data-tab="rents"><span class="ic">🏢</span>Rents</button>
+  <button data-act="tab" data-tab="emis"><span class="ic">🏦</span>EMIs</button>
+  <button data-act="tab" data-tab="reports"><span class="ic">📊</span>Reports</button>
+  <button data-act="tab" data-tab="more"><span class="ic">☁️</span>Backup</button>
+</nav>
+<div id="sheet-backdrop" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript>This app needs JavaScript turned on.</noscript>
+<script src="model.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
