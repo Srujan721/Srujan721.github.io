@@ -280,6 +280,7 @@
       <div class="stat"><span>Net (rent − EMI)</span><b class="${r.net < 0 ? 'red-t' : 'green-t'}">${money(r.net)}</b></div>
       <div class="stat"><span>Rent still to receive</span><b class="${r.pendingPast ? 'red-t' : ''}">${money(r.pendingPast)}</b></div>
     </div>`;
+    html += `<p class="small">Rent received counts money that came in between these dates, including old dues paid late.</p>`;
     html += `<div class="card">
       <div class="kv"><span>Rent expected in this period</span><b>${money(r.expected)}</b></div>
       ${r.pendingFuture ? `<div class="kv"><span>Due later in this period</span><b>${money(r.pendingFuture)}</b></div>` : ''}
@@ -440,7 +441,7 @@
     const t = db.tenants.find(x => x.id === tid); if (!t) return;
     const t0 = today();
     const dues = RD.computeTenant(db, t, RD.addDays(t0, 31 * (Number(t.cycle) || 1) * 6), t0).filter(d => d.status !== 'paid' && d.status !== 'waived');
-    const past = dues.filter(d => d.date <= t0); const fut = dues.filter(d => d.date > t0).slice(0, 6);
+    const past = dues.filter(d => d.date <= t0); const fut = dues.filter(d => d.date > t0).slice(0, 3);
     const list = past.concat(fut);
     if (!list.length) { toast('No rent dates are open for this tenant.'); return; }
     const pre = dueKey && list.find(d => d.key === dueKey) ? dueKey : list[0].key;
@@ -624,7 +625,7 @@
     ev.stopPropagation();
     switch (act) {
       case 'back': go(state.tab); break;
-      case 'tab': go(el.dataset.tab); break;
+      case 'tab': closeSheetNow(); go(el.dataset.tab); break;
       case 'add-tenant': tenantForm(); break;
       case 'edit-tenant': tenantForm(db.tenants.find(x => x.id === id)); break;
       case 'open-tenant': go('rents', { kind: 'tenant', id }); break;

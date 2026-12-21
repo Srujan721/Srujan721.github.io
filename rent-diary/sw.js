@@ -1,7 +1,7 @@
 /* Rent & EMI Diary service worker: offline app shell + serving calendar files to Safari. */
-const SHELL = 'rentdiary-shell-v1';
+const SHELL = 'rentdiary-shell-v2';
 const ICS = 'rentdiary-ics';
-const ASSETS = ['./', './index.html', './app.css?v=1', './model.js?v=1', './app.js?v=1', './manifest.webmanifest',
+const ASSETS = ['./', './index.html', './app.css?v=2', './model.js?v=2', './app.js?v=2', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

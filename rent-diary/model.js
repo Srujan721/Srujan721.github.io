@@ -111,17 +111,14 @@ const RD = (function () {
   function remapPayments(db, t) {
     const newKeys = tenantDues(t, addDays(todayStr(), 3650)).map(d => d.key);
     if (!newKeys.length) return;
-    db.payments.filter(p => p.tenantId === t.id).forEach(p => {
-      const mapped = [];
-      (p.dueKeys || []).forEach(k => {
-        if (newKeys.includes(k)) { mapped.push(k); return; }
-        let best = newKeys[0], bd = Infinity;
-        newKeys.forEach(n => { const dd = Math.abs(daysBetween(k, n)); if (dd < bd) { bd = dd; best = n; } });
-        mapped.push(best);
-      });
-      p.dueKeys = [...new Set(mapped)].sort();
-    });
-    const w = {}; Object.keys(t.waived || {}).forEach(k => { if (newKeys.includes(k)) w[k] = t.waived[k]; }); t.waived = w;
+    const nearest = k => {
+      if (newKeys.includes(k)) return k;
+      let best = newKeys[0], bd = Infinity;
+      newKeys.forEach(n => { const dd = Math.abs(daysBetween(k, n)); if (dd < bd) { bd = dd; best = n; } });
+      return best;
+    };
+    db.payments.filter(p => p.tenantId === t.id).forEach(p => { p.dueKeys = [...new Set((p.dueKeys || []).map(nearest))].sort(); });
+    const w = {}; Object.keys(t.waived || {}).forEach(k => { w[nearest(k)] = t.waived[k]; }); t.waived = w;
   }
 
   // ---------- EMIs ----------
