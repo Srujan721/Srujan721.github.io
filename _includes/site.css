@@ -251,7 +251,7 @@ ul{list-style:none}
 .projects-grid .project-card{margin-bottom:0;display:flex;flex-direction:column}
 .projects-grid .project-card>p{flex-grow:1}
 .projects-grid .project-card.featured{grid-column:1 / -1}
-/* Professional Memberships: a fold-out card, closed until clicked */
+/* Fold-out cards (Fragility Curves, Research Projects, Professional Memberships), closed until clicked */
 .fold{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .3s,box-shadow .3s}
 .section-alt .fold{background:var(--bg)}
 .fold:hover{border-color:#CBD5E1}
@@ -265,6 +265,7 @@ ul{list-style:none}
 .fold[open] .fold-preview{opacity:0}
 .fold-chev{flex-shrink:0;margin-left:auto;color:var(--text-light);font-size:0.78rem;transition:transform .3s}
 .fold[open] .fold-chev{transform:rotate(180deg)}
+.fold .project-card{background:var(--bg)}
 .fold-body{margin:0 22px;padding:16px 0 20px;border-top:1px solid var(--border)}
 .membership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
 .mem-item{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:0.88rem;transition:var(--transition)}
@@ -308,18 +309,6 @@ ul{list-style:none}
 .pub-inline-cite i{font-size:0.7rem}
 a.pub-inline-cite:hover,a.pub-inline-cite:focus-visible{background:#4338CA;color:#fff}
 @media print{.cite-card{break-inside:avoid}}
-
-/* GitHub Repos */
-.repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px}
-.repo-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:var(--transition);display:flex;flex-direction:column}
-.repo-card:hover{box-shadow:var(--shadow-lg);border-color:var(--accent);transform:translateY(-3px)}
-.repo-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.repo-header i{color:var(--text-light);font-size:1.15rem}
-.repo-name{font-weight:700;color:var(--accent-strong);font-size:0.9rem}
-.repo-desc{font-size:0.85rem;color:var(--text-light);line-height:1.6;flex-grow:1;margin-bottom:14px}
-.repo-footer{display:flex;align-items:center;gap:16px}
-.repo-lang{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:500}
-.repo-lang .dot{width:10px;height:10px;border-radius:50%}
 
 /* ==========================================================
    EXPERIENCE — Work Timeline
@@ -399,12 +388,13 @@ a.pub-inline-cite:hover,a.pub-inline-cite:focus-visible{background:#4338CA;color
 .ach-points li{font-size:0.83rem;color:var(--text-light);line-height:1.6;padding:2px 0 2px 18px;position:relative}
 .ach-points li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-weight:700}
 @media(max-width:600px){.yr-preview{display:none}.ach-year>summary{padding:13px 16px}.ach-list{margin:0 16px}}
-/* Years (and the memberships fold-out) open and close smoothly where the browser can animate to the content height */
+/* Years (and the fold-outs of the Research page) open and close smoothly where the browser can animate to the content height */
 @media (prefers-reduced-motion: no-preference){
     @supports (interpolate-size:allow-keywords) and selector(::details-content){
         .ach-year,.fold{interpolate-size:allow-keywords}
         .ach-year::details-content,.fold::details-content{block-size:0;overflow:hidden;transition:block-size .35s cubic-bezier(.4,0,.2,1),content-visibility .35s allow-discrete}
         .ach-year[open]::details-content,.fold[open]::details-content{block-size:auto}
+        .fold.at-once::details-content{transition:none}   /* opened by a link, which then scrolls to it */
     }
 }
 
@@ -518,7 +508,7 @@ main > section,body > footer{transition:opacity .32s ease-out}
     .section{padding:28px 0!important}
     main > section,body > footer{opacity:1!important}
     .footer{background:none!important;color:#334155!important}
-    .edu-card,.project-card,.exp-card,.honour-card,.ach-year,.fold,.pub-item,.repo-card,.contact-card,.activity-card,.ldr-card,.typing-card{break-inside:avoid}
+    .edu-card,.project-card,.exp-card,.honour-card,.ach-year,.fold,.pub-item,.contact-card,.activity-card,.ldr-card,.typing-card{break-inside:avoid}
 }
 
 /* ==========================================================
@@ -828,7 +818,7 @@ main{flex:1 0 auto;width:100%}
 /* iPhone: Safari zooms the page in when a form box has text under 16px */
 @media(max-width:999px){.form-group input,.form-group select,.form-group textarea{font-size:16px}}
 /* Fragility curves (Research) */
-.frag{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px 14px}
+/* stands in a fold-out, which draws the card around it */
 .frag [hidden]{display:none!important}
 .frag-lead{font-size:.9rem;color:var(--text);max-width:72ch;margin-bottom:18px}
 .frag-top{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px 32px;align-items:center;margin-bottom:18px}
@@ -883,7 +873,7 @@ main{flex:1 0 auto;width:100%}
 .frag-about thead th{font-weight:600;color:var(--primary)}
 .frag-about tbody th{font-weight:600;color:var(--text-light);padding-top:14px}
 .frag-about a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.frag{padding:18px 16px 8px}.frag-top,.frag-body{grid-template-columns:minmax(0,1fr)}.frag-plot{height:320px}.frag-body{gap:12px}.frag-picks{gap:14px 20px}.frag-sketch{max-width:230px;margin-top:-6px}.frag-sketch.plain{display:none}.frag-about{font-size:.84rem}.frag-about th,.frag-about td{padding-right:6px}}
+@media(max-width:860px){.frag-top,.frag-body{grid-template-columns:minmax(0,1fr)}.frag-plot{height:320px}.frag-body{gap:12px}.frag-picks{gap:14px 20px}.frag-sketch{max-width:230px;margin-top:-6px}.frag-sketch.plain{display:none}.frag-about{font-size:.84rem}.frag-about th,.frag-about td{padding-right:6px}}
 @media print{.frag-picks,.frag-check,.frag-range,.frag-now button{display:none}}
 /* Phone home screen: without the four badges and with a smaller photo (its size follows the height of the
    screen), so that View Research, Get in Touch and Download CV show without scrolling */

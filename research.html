@@ -6,8 +6,8 @@ description: "Papers with free full texts, interactive seismic fragility curves 
 ---
 <!-- ==============================================================
      RESEARCH SECTION
-     Contains: Citations (card beside the heading), Publications (compact), Research Projects,
-               Professional Memberships (fold-out)
+     Contains: Citations (card beside the heading), Publications (compact), and three fold-outs:
+               Fragility Curves, Research Projects, Professional Memberships
      ============================================================== -->
 <section class="section page-first" id="research">
     <div class="container">
@@ -139,55 +139,62 @@ description: "Papers with free full texts, interactive seismic fragility curves 
         <!-- ======== FRAGILITY CURVES — interactive, from the two RMRE papers ========
              The numbers (theta and beta of every model) are in assets/site.js, under "Fragility curves". Links to
              this block: /research/#fragility, and /research/#fragility-hill to open it on the hill models.
-             The block stays hidden when scripts are off.
+             It is a fold-out, closed until clicked; those links open it. It stays hidden when scripts are off.
         ======== -->
         <div class="subsection fade-in" id="fragility" hidden>
-            <h2 class="subsection-title" id="fragility-hill"><i class="fas fa-chart-line"></i>Fragility Curves</h2>
-            <div class="frag">
-                <p class="frag-lead">Choose a tunnel, then move the slider to set the level of shaking. The curves give the probability that the tunnel lining reaches or exceeds each damage state.</p>
-                <div class="frag-top">
-                    <div>
-                        <div class="frag-picks">
-                            <div class="frag-pick" role="group" aria-labelledby="fragLand"><span id="fragLand">Terrain</span>
-                                <div><button type="button" data-set="land" data-to="flat">Flat ground</button><button type="button" data-set="land" data-to="hill">Hill</button></div></div>
-                            <div class="frag-pick" role="group" aria-labelledby="fragQ"><span id="fragQ">Rock mass quality, <i>Q</i></span>
-                                <div><button type="button" data-set="q" data-to="0.01">0.01</button><button type="button" data-set="q" data-to="0.1">0.1</button></div></div>
-                            <div class="frag-pick" role="group" aria-labelledby="fragD" data-for="flat"><span id="fragD">Diameter, <i>D</i></span>
-                                <div><button type="button" data-set="d" data-to="9">9 m</button><button type="button" data-set="d" data-to="17">17 m</button></div></div>
-                            <div class="frag-pick" role="group" aria-labelledby="fragPos" data-for="hill" hidden><span id="fragPos">Position in the hill</span>
-                                <div><button type="button" data-set="pos" data-to="Top">Top</button><button type="button" data-set="pos" data-to="Mid">Middle</button><button type="button" data-set="pos" data-to="Bot">Bottom</button></div></div>
+            <details class="fold" id="fragility-hill">
+                <summary>
+                    <h2 class="fold-title"><i class="fas fa-chart-line" aria-hidden="true"></i>Explore fragility curves</h2>
+                    <i class="fas fa-chevron-down fold-chev" aria-hidden="true"></i>
+                </summary>
+                <div class="fold-body">
+                    <div class="frag">
+                        <p class="frag-lead">Choose a tunnel, then move the slider to set the level of shaking. The curves give the probability that the tunnel lining reaches or exceeds each damage state.</p>
+                        <div class="frag-top">
+                            <div>
+                                <div class="frag-picks">
+                                    <div class="frag-pick" role="group" aria-labelledby="fragLand"><span id="fragLand">Terrain</span>
+                                        <div><button type="button" data-set="land" data-to="flat">Flat ground</button><button type="button" data-set="land" data-to="hill">Hill</button></div></div>
+                                    <div class="frag-pick" role="group" aria-labelledby="fragQ"><span id="fragQ">Rock mass quality, <i>Q</i></span>
+                                        <div><button type="button" data-set="q" data-to="0.01">0.01</button><button type="button" data-set="q" data-to="0.1">0.1</button></div></div>
+                                    <div class="frag-pick" role="group" aria-labelledby="fragD" data-for="flat"><span id="fragD">Diameter, <i>D</i></span>
+                                        <div><button type="button" data-set="d" data-to="9">9 m</button><button type="button" data-set="d" data-to="17">17 m</button></div></div>
+                                    <div class="frag-pick" role="group" aria-labelledby="fragPos" data-for="hill" hidden><span id="fragPos">Position in the hill</span>
+                                        <div><button type="button" data-set="pos" data-to="Top">Top</button><button type="button" data-set="pos" data-to="Mid">Middle</button><button type="button" data-set="pos" data-to="Bot">Bottom</button></div></div>
+                                </div>
+                                <label class="frag-check" data-for="hill" hidden><input type="checkbox" id="fragCompare">Compare with the equivalent flat-terrain tunnel</label>
+                            </div>
+                            <svg class="frag-sketch" viewBox="0 0 270 104" aria-hidden="true"></svg>
                         </div>
-                        <label class="frag-check" data-for="hill" hidden><input type="checkbox" id="fragCompare">Compare with the equivalent flat-terrain tunnel</label>
-                    </div>
-                    <svg class="frag-sketch" viewBox="0 0 270 104" aria-hidden="true"></svg>
-                </div>
-                <div class="frag-body">
-                    <div>
-                        <div class="frag-plot">
-                            <svg role="img" aria-label="Probability of minor, moderate, extensive and collapse damage against effective peak ground acceleration. The values are listed below the plot."></svg>
-                            <input class="frag-range" type="range" min="0.05" max="1.6" step="any" aria-label="Effective peak ground acceleration, in g">
+                        <div class="frag-body">
+                            <div>
+                                <div class="frag-plot">
+                                    <svg role="img" aria-label="Probability of minor, moderate, extensive and collapse damage against effective peak ground acceleration. The values are listed below the plot."></svg>
+                                    <input class="frag-range" type="range" min="0.05" max="1.6" step="any" aria-label="Effective peak ground acceleration, in g">
+                                </div>
+                                <p class="frag-key" hidden><span><i></i>Hill</span><span><i></i>Equivalent flat terrain</span></p>
+                            </div>
+                            <div>
+                                <div class="frag-now"><span></span><button type="button">Set to MCE</button></div>
+                                <ul class="frag-list"></ul>
+                            </div>
                         </div>
-                        <p class="frag-key" hidden><span><i></i>Hill</span><span><i></i>Equivalent flat terrain</span></p>
-                    </div>
-                    <div>
-                        <div class="frag-now"><span></span><button type="button">Set to MCE</button></div>
-                        <ul class="frag-list"></ul>
+                        <details class="frag-about">
+                            <summary>Values and definitions<i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                            <table>
+                                <thead><tr><th scope="col">Damage state</th><th scope="col"><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub></th><th scope="col"><i>θ</i> (g)</th><th scope="col"><i>β</i></th><th scope="col">At MCE</th></tr></thead>
+                            </table>
+                            <p><i>P</i>(DS ≥ ds<sub><i>i</i></sub> | EPGA) = Φ[ln(EPGA/<i>θ<sub>i</sub></i>)/<i>β<sub>i</sub></i>], where <i>θ</i> is the median EPGA and <i>β</i> the total dispersion of each damage state.</p>
+                            <p><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub> is the ratio of bending moment demand to capacity in the lining. EPGA, the effective peak ground acceleration, is the 5%-damped spectral acceleration at 0.01 s. MCE is the maximum considered earthquake. <i>D</i> is the equivalent diameter of the horseshoe-shaped tunnel.</p>
+                            <p>The curves are specific to the site (Seismic Zone V, Uttarakhand), tunnels and linings analysed. Other sites need their own analysis.</p>
+                            <p class="frag-source"></p>
+                        </details>
                     </div>
                 </div>
-                <details class="frag-about">
-                    <summary>Values and definitions<i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
-                    <table>
-                        <thead><tr><th scope="col">Damage state</th><th scope="col"><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub></th><th scope="col"><i>θ</i> (g)</th><th scope="col"><i>β</i></th><th scope="col">At MCE</th></tr></thead>
-                    </table>
-                    <p><i>P</i>(DS ≥ ds<sub><i>i</i></sub> | EPGA) = Φ[ln(EPGA/<i>θ<sub>i</sub></i>)/<i>β<sub>i</sub></i>], where <i>θ</i> is the median EPGA and <i>β</i> the total dispersion of each damage state.</p>
-                    <p><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub> is the ratio of bending moment demand to capacity in the lining. EPGA, the effective peak ground acceleration, is the 5%-damped spectral acceleration at 0.01 s. MCE is the maximum considered earthquake. <i>D</i> is the equivalent diameter of the horseshoe-shaped tunnel.</p>
-                    <p>The curves are specific to the site (Seismic Zone V, Uttarakhand), tunnels and linings analysed. Other sites need their own analysis.</p>
-                    <p class="frag-source"></p>
-                </details>
-            </div>
+            </details>
         </div>
 
-        <!-- ======== RESEARCH PROJECTS — Add/remove cards below ========
+        <!-- ======== RESEARCH PROJECTS — a fold-out, closed until clicked; add/remove cards below ========
              To add a new project:
              1. Copy any <div class="project-card">...</div> block
              2. Paste below the last project-card
@@ -198,60 +205,67 @@ description: "Papers with free full texts, interactive seismic fragility curves 
                 makes a card span the full width; use it for the main current project.
         ======== -->
         <div class="subsection fade-in">
-            <h2 class="subsection-title"><i class="fas fa-project-diagram"></i>Research Projects</h2>
-            <div class="projects-grid">
+            <details class="fold" id="projects">
+                <summary>
+                    <h2 class="fold-title"><i class="fas fa-project-diagram" aria-hidden="true"></i>Research Projects</h2>
+                    <i class="fas fa-chevron-down fold-chev" aria-hidden="true"></i>
+                </summary>
+                <div class="fold-body">
+                    <div class="projects-grid">
 
-            <div class="project-card featured">
-                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-                    <h3>Seismic Vulnerability of Tunnels in Himalayas</h3>
-                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Funded — ₹8.3 Million</span>
-                </div>
-                <p>A major research project granted by the Ministry of Road Transport and Highways (MoRTH), Government of India, based on his doctoral thesis. The project aims to develop comprehensive seismic vulnerability models for highway tunnels in the Himalayan region.</p>
-                <div class="project-meta">
-                    <span><i class="fas fa-user"></i> PI: Prof. Yogendra Singh; Co-PI: Prof. Mahendra Singh</span>
-                    <span><i class="fas fa-university"></i> IIT Roorkee</span>
-                    <span><i class="fas fa-calendar"></i> 2025 – 2028 (ongoing)</span>
-                </div>
-            </div>
+                    <div class="project-card featured">
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                            <h3>Seismic Vulnerability of Tunnels in Himalayas</h3>
+                            <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Funded — ₹8.3 Million</span>
+                        </div>
+                        <p>A major research project granted by the Ministry of Road Transport and Highways (MoRTH), Government of India, based on his doctoral thesis. The project aims to develop comprehensive seismic vulnerability models for highway tunnels in the Himalayan region.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-user"></i> PI: Prof. Yogendra Singh; Co-PI: Prof. Mahendra Singh</span>
+                            <span><i class="fas fa-university"></i> IIT Roorkee</span>
+                            <span><i class="fas fa-calendar"></i> 2025 – 2028 (ongoing)</span>
+                        </div>
+                    </div>
 
-            <div class="project-card">
-                <h3>Effect of High-Speed Train Induced Local Liquefaction around Piles</h3>
-                <p>Investigated the effects of high-speed train induced vibrations on local liquefaction behaviour around pile foundations using PLAXIS 3D numerical modelling.</p>
-                <div class="project-meta">
-                    <span><i class="fas fa-user"></i> Supervisor: Prof. K. Muthukkumaran</span>
-                    <span><i class="fas fa-university"></i> NIT Tiruchirappalli</span>
-                    <span><i class="fas fa-calendar"></i> 2018</span>
-                </div>
-            </div>
+                    <div class="project-card">
+                        <h3>Effect of High-Speed Train Induced Local Liquefaction around Piles</h3>
+                        <p>Investigated the effects of high-speed train induced vibrations on local liquefaction behaviour around pile foundations using PLAXIS 3D numerical modelling.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-user"></i> Supervisor: Prof. K. Muthukkumaran</span>
+                            <span><i class="fas fa-university"></i> NIT Tiruchirappalli</span>
+                            <span><i class="fas fa-calendar"></i> 2018</span>
+                        </div>
+                    </div>
 
-            <div class="project-card">
-				<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-                    <h3>Variation in Unsaturated Shear Strength in Residual Soil Slopes across Singapore</h3>
-                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
-                </div>
-                <p>Studied the effect of spatial variation in unsaturated shear strength parameters on the stability of residual soil slopes across Singapore.</p>
-                <div class="project-meta">
-                    <span><i class="fas fa-user"></i> Supervisor: Prof. Harianto Rahardjo</span>
-                    <span><i class="fas fa-university"></i> NTU, Singapore</span>
-                    <span><i class="fas fa-calendar"></i> 2017</span>
-                </div>
-            </div>
+                    <div class="project-card">
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                            <h3>Variation in Unsaturated Shear Strength in Residual Soil Slopes across Singapore</h3>
+                            <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
+                        </div>
+                        <p>Studied the effect of spatial variation in unsaturated shear strength parameters on the stability of residual soil slopes across Singapore.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-user"></i> Supervisor: Prof. Harianto Rahardjo</span>
+                            <span><i class="fas fa-university"></i> NTU, Singapore</span>
+                            <span><i class="fas fa-calendar"></i> 2017</span>
+                        </div>
+                    </div>
 
-            <div class="project-card">
-				<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-                    <h3>Local Site Effects for a Site Located at Goa City using FLAC 2D</h3>
-                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
-                </div>
-                <p>Conducted numerical studies on local site effects using FLAC 2D to understand seismic site response for geotechnical applications.</p>
-                <div class="project-meta">
-                    <span><i class="fas fa-user"></i> Supervisor: Prof. A. Boominathan</span>
-                    <span><i class="fas fa-university"></i> IIT Madras</span>
-                    <span><i class="fas fa-calendar"></i> 2016</span>
-                </div>
-            </div>
+                    <div class="project-card">
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                            <h3>Local Site Effects for a Site Located at Goa City using FLAC 2D</h3>
+                            <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
+                        </div>
+                        <p>Conducted numerical studies on local site effects using FLAC 2D to understand seismic site response for geotechnical applications.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-user"></i> Supervisor: Prof. A. Boominathan</span>
+                            <span><i class="fas fa-university"></i> IIT Madras</span>
+                            <span><i class="fas fa-calendar"></i> 2016</span>
+                        </div>
+                    </div>
 
-            <!-- ADD NEW PROJECT HERE -->
-            </div><!-- /projects-grid -->
+                    <!-- ADD NEW PROJECT HERE -->
+                    </div><!-- /projects-grid -->
+                </div>
+            </details>
         </div>
 
         <!-- ======== PROFESSIONAL MEMBERSHIPS — a fold-out, closed until clicked ========

@@ -1,7 +1,7 @@
 {%- comment -%}
   How often a mark stands in one page of the site, its HTML comments left out: include.address is the page,
   include.mark the text to count, include.noun the word after the number (plural adds "s").
-  Used by the badges on the home page.
+  Used by the publications badge on the home page.
 {%- endcomment -%}
 {%- assign counted = site.pages | where: "url", include.address | first -%}
 {%- assign text = "" -%}
