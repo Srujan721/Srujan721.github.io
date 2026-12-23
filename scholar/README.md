@@ -18,7 +18,7 @@ Within a few minutes the Action reads the saved page, and the card shows the fig
 
 ## What the site shows
 
-The card shows the citations, h-index and i10-index (all years), and the date they were read. Once the citations reach 16 in all, each cited paper in **Publications** also shows its own count beside its link, "Cited by N", which opens the works that cite it on Google Scholar. Papers are matched to Scholar by title; capitals, punctuation and British or American spelling (behaviour, behavior) do not matter, but a title worded differently on the site and on Scholar shows no count. When Scholar lists a paper twice, the larger count is shown. The threshold is `PER_PAPER` in the Citations part of the script in `index.html`.
+The card shows the citations, h-index and i10-index (all years), and the date they were read. Once the citations reach 16 in all, each cited paper in **Publications** also shows its own count beside its link, "Cited by N", which opens the works that cite it on Google Scholar. Papers are matched to Scholar by title; capitals, punctuation and British or American spelling (behaviour, behavior) do not matter, but a title worded differently on the site and on Scholar shows no count. When Scholar lists a paper twice, the larger count is shown. The threshold is `PER_PAPER` in the Citations part of `assets/site.js`.
 
 ## Notes
 

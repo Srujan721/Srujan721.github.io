@@ -19,11 +19,16 @@ The personal website of Srujan Chalavadi. GitHub Pages builds it from this repos
 | Colours, fonts, spacing | `_includes/site.css` |
 | Scripts, and the numbers behind the fragility curves | `assets/site.js` |
 | Picture shown when a link is shared | `images/preview.jpg` (1200 × 630) |
+| Photo and logos | the originals in `images/`; then run `python tools/optimize_images.py`, which makes the copies in `assets/img/` |
+| Rent Diary (web app) | `rent-diary/` |
 
-Each page file holds "ADD NEW …" comments that show how to add an entry. Lines between `---` at the top of a file give the page its address, browser title and the description shown by Google.
+Comments in the page files show how to add an entry: they are marked "ADD NEW …" in `research.html`, `experience.html`, `beyond.html` and `contact.html`, and `achievements.html` explains its templates at the top. Lines between `---` at the top of a file give the page its address, browser title and the description shown by Google.
 
 - **Addresses inside the site start with a slash:** `/assets/img/photo.webp`, `/research/`, `/research/#fragility`.
-- **CV, photos and videos, citations:** see `cv/`, `gallery/README.md` and `scholar/README.md`; they work as before.
+- **CV:** add the new file to `cv/` as `CV_YYYY-MM-DD.pdf`. The "Download CV" button and the fixed link `/cv/` use the file with the newest date in its name.
+- **Photos and videos:** upload them to `gallery/`; see `gallery/README.md`.
+- **Citations:** read from the Google Scholar profile every Monday; see `scholar/README.md`.
+- **GitHub Actions:** `.github/workflows/gallery.yml` and `scholar.yml` run `tools/build_gallery.py` and `tools/build_scholar.py` for the photos and the citations.
 - **The publication count on the home page** and `sitemap.xml` update themselves.
 
 ## Adding a paper
@@ -38,6 +43,13 @@ Until then all pages were parts of one page (`/#research`, `/#gallery`). Those l
 
 ## A domain of your own
 
-Set the domain under Settings → Pages and change `url` in `_config.yml`; all other addresses follow, and the old ones redirect.
+Set the domain under Settings → Pages and change `url` in `_config.yml`. Two more files hold the address and are changed by hand: `robots.txt` (the Sitemap line) and `rent-diary/manifest.webmanifest`. All other addresses follow, and the old ones redirect.
 
 First save a backup in Rent Diary (`/rent-diary/`): it keeps its entries in the phone, under the present address. After the change, install it again from the new address and restore the backup. The shop (`ramasaitraders.github.io`) is not affected.
+
+## Licence
+
+This repository has no licence file, so the [default copyright rules](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) apply: the content can be viewed, and forked on GitHub, and any other use needs the permission of the rights holder.
+
+- The fonts in `assets/fonts/` are Inter (SIL Open Font License 1.1) and Font Awesome Free; their licence texts are in the same folder.
+- The full texts in `papers/` are accepted manuscripts. The publisher's statement on their first page gives the terms of use.
