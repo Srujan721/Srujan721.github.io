@@ -8,7 +8,7 @@ The personal website of Srujan Chalavadi. GitHub Pages builds it from this repos
 | --- | --- |
 | Home and About | `index.html` |
 | Publications, fragility curves, projects, memberships | `research.html` |
-| DARTS and open-source tools | `software.html` |
+| DARTS | `software.html` |
 | Experience, leadership | `experience.html` |
 | Achievements | `achievements.html` |
 | Activities, typing, photo and video section | `beyond.html` |
@@ -24,7 +24,7 @@ Each page file holds "ADD NEW …" comments that show how to add an entry. Lines
 
 - **Addresses inside the site start with a slash:** `/assets/img/photo.webp`, `/research/`, `/research/#fragility`.
 - **CV, photos and videos, citations:** see `cv/`, `gallery/README.md` and `scholar/README.md`; they work as before.
-- **Counts on the home page** (publications, tools) and `sitemap.xml` update themselves.
+- **The publication count on the home page** and `sitemap.xml` update themselves.
 
 ## Adding a paper
 

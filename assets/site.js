@@ -26,6 +26,10 @@
     // in g, beta the total dispersion. The numbers come from the workbooks behind the two RMRE papers and
     // reproduce Table 8 and Fig. 14 of the first, and Table 6 and Figs. 11 and 12 of the second.
     // Links to the block: /research/#fragility opens it on flat ground, /research/#fragility-hill on the hill.
+    // It stands in a fold-out that is closed until clicked; those links open it.
+    let curvesAt = () => {};   // opens the curves for such a link, once the block is here
+    // Back / Forward, or the address typed. Stands before "Pages", whose own listener then scrolls to the opened block.
+    window.addEventListener('popstate', () => curvesAt(location.hash));
     part('#fragility', (el) => {
         const FLAT = {   // first paper: "Q|D"
             '0.01|9':  [[0.22902, 0.70030], [0.46296, 0.68307], [0.70000, 0.65299], [0.92244, 0.58722]],
@@ -253,11 +257,19 @@
         svg.addEventListener('pointerdown', (e) => { if (e.button === 0) { drag(e); if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId); } });
         svg.addEventListener('pointermove', (e) => { if (e.buttons & 1) drag(e); });
         const landOf = (hash) => (hash === '#fragility-hill' ? 'hill' : hash === '#fragility' ? 'flat' : '');
+        const fold = $('details.fold');
+        const unfold = () => {   // at once, so that the scroll to the block knows the full height of the page
+            if (fold.open) return;
+            fold.classList.add('at-once');
+            fold.open = true;
+            setTimeout(() => fold.classList.remove('at-once'), 100);
+        };
         document.addEventListener('click', (e) => {   // "Fragility curves" links beside the papers
-            const a = e.target.closest ? e.target.closest('a[href*="#fragility"]') : null, land = a && landOf(a.hash);
-            if (land) pick('land', land);
+            const a = e.target.closest ? e.target.closest('a[href*="#fragility"]') : null;
+            if (a) curvesAt(a.hash);
         }, true);
-        if (landOf(location.hash)) { now.land = landOf(location.hash); now.x = SET[now.land].mce; }
+        curvesAt = (hash) => { const land = landOf(hash); if (land) { pick('land', land); unfold(); } };
+        if (landOf(location.hash)) { now.land = landOf(location.hash); now.x = SET[now.land].mce; unfold(); }
         el.hidden = false;
         if ('ResizeObserver' in window) new ResizeObserver(draw).observe(plot);
         else ['resize', 'site:page'].forEach((t) => window.addEventListener(t, draw));
@@ -517,7 +529,7 @@
         });
     }, true);
 
-    // ===== Fold-outs (Professional Memberships): one-line preview; open while printing =====
+    // ===== Fold-outs (Research): one-line preview of the memberships; all open while printing =====
     part('details.fold', (f) => {
         const preview = f.querySelector('.fold-preview');
         if (preview) {
@@ -539,7 +551,7 @@
     const revealEls = [];
     const revealBlocks = '.fade-in, .reveal, .reveal-left, .reveal-right, .stagger';
     const cascadeGroups = '.interests-grid, .edu-grid, .membership-grid, .leadership-grid, .honours-grid, .ach-archive, ' +
-        '.repo-grid, .contact-grid, .social-links, .pub-list, .exp-timeline, .projects-grid, .activity-grid';
+        '.contact-grid, .social-links, .pub-list, .exp-timeline, .projects-grid, .activity-grid';
     // Used by the section transitions: while holdReveals is true, blocks that pass through the
     // screen keep their entrance for later; releaseReveals() then shows the blocks now in view, and
     // rewindReveals(section) returns a section's blocks to their starting state to play them again.
@@ -597,17 +609,6 @@
             root.classList.remove('reveal-reset');
         };
     }
-
-    // ===== Long repository names wrap at underscores, not mid-word =====
-    part('.repo-name', (el) => {
-        const words = el.textContent.split('_');
-        if (el.children.length || words.length < 2) return;
-        el.textContent = '';
-        words.forEach((word, i) => {
-            if (i) { el.appendChild(document.createTextNode('_')); el.appendChild(document.createElement('wbr')); }
-            el.appendChild(document.createTextNode(word));
-        });
-    }, true);
 
     // ===== Section transitions (navbar tabs, hero buttons, back-to-top) =====
     // (Within a page. A link to a section on another page changes the page instead: see "Pages".)
