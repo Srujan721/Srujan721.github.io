@@ -32,7 +32,7 @@ SCALES = (1, 1.25, 1.5, 1.75, 2, 2.5, 3)
 
 
 def web_widths(css_w, full_w=None):
-    # file names must match the srcset lists in index.html, so they do not depend on the original's size
+    # file names must match the srcset lists in the pages (index.html, software.html, _layouts/site.html), so they do not depend on the original's size
     return sorted({math.ceil(css_w * s - 1e-9) for s in SCALES})
 
 

@@ -1,6 +1,6 @@
 # Photos & Videos
 
-Photos in this folder, and videos linked in `captions.yml`, appear under **Beyond Research → Photos & Videos** on <https://srujan721.github.io/#gallery>.
+Photos in this folder, and videos linked in `captions.yml`, appear under **Beyond Research → Photos & Videos** on <https://srujan721.github.io/beyond/#gallery>.
 
 ## Add photos
 
@@ -31,7 +31,7 @@ Photos are shown newest first, using the camera's date. A date written in the fi
 
 The Action downloads a linked video's cover image once. To use your own cover, upload a photo here and add `file: thatphoto.jpg` to the video's entry. Videos play on the site only when a visitor presses play.
 
-For the Touch Typing block, a YouTube, Vimeo or Drive link can also be pasted into `index.html` (search for `data-video`); it takes precedence over an uploaded `typing` file.
+For the Touch Typing block, a YouTube, Vimeo or Drive link can also be pasted into `beyond.html` (search for `data-video`); it takes precedence over an uploaded `typing` file.
 
 ## Captions, places and dates
 

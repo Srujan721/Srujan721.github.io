@@ -1,0 +1,285 @@
+---
+layout: site
+permalink: /research/
+title: "Research and Publications | Srujan Chalavadi"
+description: "Papers with free full texts, interactive seismic fragility curves for rock tunnels, and funded projects by Srujan Chalavadi, IIT Roorkee."
+---
+<!-- ==============================================================
+     RESEARCH SECTION
+     Contains: Citations (card beside the heading), Publications (compact), Research Projects,
+               Professional Memberships (fold-out)
+     ============================================================== -->
+<section class="section page-first" id="research">
+    <div class="container">
+        <!-- Heading, with the Citations card beside it (below it on narrow screens); Publications below, full width -->
+        <div class="research-top">
+        <div class="fade-in research-head">
+            <div class="section-divider"></div>
+            <h1 class="section-title">Research</h1>
+            <p class="section-subtitle">Publications, funded projects, and professional memberships</p>
+        </div>
+
+        <!-- ======== CITATIONS — figures from Google Scholar ========
+             The script fills this card in from assets/scholar/scholar.json, which tools/build_scholar.py
+             writes from the Scholar profile page (each week by a GitHub Action, or from a copy of the page
+             saved into scholar/: see scholar/README.md). Once the citations reach 16 in all, each cited
+             paper in Publications below also shows its own count beside its link ("Cited by N"). Papers
+             are matched to Scholar by title (capitals, punctuation and British or American spelling aside),
+             so a title changed on one side only shows no count. Without the file the card stays hidden.
+        ======== -->
+        <aside class="cite-card fade-in reveal-right" id="citeCard" aria-labelledby="citeTitle" hidden>
+            <div class="cite-head">
+                <span class="cite-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
+                <div>
+                    <h2 class="cite-title" id="citeTitle">Citations</h2>
+                    <a class="cite-src" href="https://scholar.google.com/citations?hl=en&user=x21rKZAAAAAJ" target="_blank" rel="noopener">Google Scholar <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    <p class="cite-foot" id="citeFoot"></p>
+                </div>
+            </div>
+            <dl class="cite-stats">
+                <div><dt>Citations</dt><dd data-cite="citations"></dd></div>
+                <div><dt>h-index</dt><dd data-cite="h_index"></dd></div>
+                <div><dt>i10-index</dt><dd data-cite="i10_index"></dd></div>
+            </dl>
+        </aside>
+
+        <!-- ======== PUBLICATIONS — Compact format ========
+             TO ADD A NEW PAPER:
+             1. Copy any <div class="pub-item">...</div> block
+             2. Paste it below the last pub-item in the correct category
+             3. Update the number, authors, title, journal, and link
+             4. If no link, simply remove the <a class="pub-inline-link"> tag
+             5. For an award badge, add: <span class="pub-inline-award"><i class="fas fa-trophy"></i> Award Name</span>
+             6. For a page of its own (abstract, citation, full text), copy a folder in papers/ and change the lines
+                at the top of its index.html; its address goes into the title: <a class="pub-title" href="/papers/.../">
+             Full texts: only the accepted manuscript may stand on this site, never the publisher's own PDF.
+        ======== -->
+        <div class="subsection fade-in research-pubs">
+            <h2 class="subsection-title"><i class="fas fa-book-open"></i>Publications</h2>
+
+            <!-- --- International Journals --- -->
+            <div class="pub-group-label"><i class="fas fa-journal-whills"></i> International Journals</div>
+            <div class="pub-list">
+
+                <div class="pub-item">
+                    <span class="pub-number">1.</span>
+                    <div class="pub-content">
+                        <p class="pub-text">
+                            <span class="author-highlight">Chalavadi, S.</span>, Singh, Y. and Singh, M. (<span class="pub-year">2026</span>). <a class="pub-title" href="/papers/seismic-fragility-rock-tunnels/">Seismic fragility analysis of rock tunnels using multi-stripe analysis</a>. <span class="journal-name">Rock Mechanics and Rock Engineering</span>, 59(10), 11785–11811.
+                            <a href="https://link.springer.com/article/10.1007/s00603-026-05375-5" target="_blank" class="pub-inline-link"><i class="fas fa-external-link-alt"></i> Springer</a>
+                            <a href="/papers/seismic-fragility-rock-tunnels/Chalavadi-2026-seismic-fragility-rock-tunnels.pdf" class="pub-inline-link"><i class="fas fa-file-alt"></i> Full text</a>
+                            <a href="#fragility" class="pub-inline-link"><i class="fas fa-chart-line"></i> Fragility curves</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    <span class="pub-number">2.</span>
+                    <div class="pub-content">
+                        <p class="pub-text">
+                            <span class="author-highlight">Chalavadi, S.</span>, Singh, Y. and Singh, M. (<span class="pub-year">2026</span>). <a class="pub-title" href="/papers/topographic-amplification-mountain-tunnels/">Effect of topographic amplification on seismic vulnerability of mountain tunnels using multi-stripe analysis</a>. <span class="journal-name">Rock Mechanics and Rock Engineering</span>, 59(11), 13519–13544.
+                            <a href="https://link.springer.com/article/10.1007/s00603-026-05416-z" target="_blank" class="pub-inline-link"><i class="fas fa-external-link-alt"></i> Springer</a>
+                            <a href="/papers/topographic-amplification-mountain-tunnels/Chalavadi-2026-topographic-amplification-mountain-tunnels.pdf" class="pub-inline-link"><i class="fas fa-file-alt"></i> Full text</a>
+                            <a href="#fragility-hill" class="pub-inline-link"><i class="fas fa-chart-line"></i> Fragility curves</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ADD NEW JOURNAL PAPER HERE:
+                <div class="pub-item">
+                    <span class="pub-number">3.</span>
+                    <div class="pub-content">
+                        <p class="pub-text">
+                            <span class="author-highlight">Chalavadi, S.</span>, Co-Author, A. and Co-Author, B. (<span class="pub-year">2027</span>). Paper title here. <span class="journal-name">Journal Name.</span>
+                            <a href="https://link-to-paper.com" target="_blank" class="pub-inline-link"><i class="fas fa-external-link-alt"></i> Publisher</a>
+                        </p>
+                    </div>
+                </div>
+                -->
+            </div>
+
+            <!-- --- Book Chapters --- -->
+            <div class="pub-group-label"><i class="fas fa-book"></i> Book Chapters</div>
+            <div class="pub-list">
+
+                <div class="pub-item">
+                    <span class="pub-number">3.</span>
+                    <div class="pub-content">
+                        <p class="pub-text">
+                            <span class="author-highlight">Chalavadi, S.</span>, Singh, Y., Singh, M. (<span class="pub-year">2026</span>). <a class="pub-title" href="/papers/tunnels-indian-himalayas/">Seismic Behavior of Tunnels in the Indian Himalayas</a>. In: Deb, D., Murthy, V.M., Venkatesh, H., Rao, K.S., Goel, R.K., Singh, M. (eds) <span class="journal-name">Advances in Rock Mechanics—Infrastructure Development, Volume 5.</span> ARMS 2024. Lecture Notes in Civil Engineering, vol 787. Springer, Singapore, pp. 41–48.
+                            <a href="https://link.springer.com/chapter/10.1007/978-981-95-4251-2_5" target="_blank" class="pub-inline-link"><i class="fas fa-external-link-alt"></i> Springer</a>
+                            <a href="/papers/tunnels-indian-himalayas/Chalavadi-2026-tunnels-indian-himalayas.pdf" class="pub-inline-link"><i class="fas fa-file-alt"></i> Full text</a>
+                            <span class="pub-inline-award"><i class="fas fa-trophy"></i> ISRM Best Paper Award — ARMS13</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ADD NEW BOOK CHAPTER HERE -->
+            </div>
+
+            <!-- --- International Conferences --- -->
+            <div class="pub-group-label"><i class="fas fa-users"></i> International Conferences</div>
+            <div class="pub-list">
+
+                <div class="pub-item">
+                    <span class="pub-number">4.</span>
+                    <div class="pub-content">
+                        <p class="pub-text">
+                            <span class="author-highlight">Chalavadi, S.</span>, Singh, M., Singh, Y. and Choudhari, J. (<span class="pub-year">2023</span>). <a class="pub-title" href="/papers/deformation-modulus-rock-mass/">Effect of scale and in-situ stress ratio on the deformation modulus of rock mass around tunnels</a>. <span class="journal-name">Proceedings of the 15th ISRM Congress,</span> Salzburg, Austria, 9–14 October 2023, pp. 2703–2708. Paper ISRM-15CONGRESS-2023-451.
+                            <a href="https://onepetro.org/isrmcongress/proceedings/CONGRESS23/CONGRESS23/ISRM-15CONGRESS-2023-451/539763" target="_blank" class="pub-inline-link"><i class="fas fa-external-link-alt"></i> OnePetro</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ADD NEW CONFERENCE PAPER HERE -->
+            </div>
+        </div>
+        </div><!-- /research-top -->
+
+        <!-- ======== FRAGILITY CURVES — interactive, from the two RMRE papers ========
+             The numbers (theta and beta of every model) are in assets/site.js, under "Fragility curves". Links to
+             this block: /research/#fragility, and /research/#fragility-hill to open it on the hill models.
+             The block stays hidden when scripts are off.
+        ======== -->
+        <div class="subsection fade-in" id="fragility" hidden>
+            <h2 class="subsection-title" id="fragility-hill"><i class="fas fa-chart-line"></i>Fragility Curves</h2>
+            <div class="frag">
+                <p class="frag-lead">Choose a tunnel, then move the slider to set the level of shaking. The curves give the probability that the tunnel lining reaches or exceeds each damage state.</p>
+                <div class="frag-top">
+                    <div>
+                        <div class="frag-picks">
+                            <div class="frag-pick" role="group" aria-labelledby="fragLand"><span id="fragLand">Terrain</span>
+                                <div><button type="button" data-set="land" data-to="flat">Flat ground</button><button type="button" data-set="land" data-to="hill">Hill</button></div></div>
+                            <div class="frag-pick" role="group" aria-labelledby="fragQ"><span id="fragQ">Rock mass quality, <i>Q</i></span>
+                                <div><button type="button" data-set="q" data-to="0.01">0.01</button><button type="button" data-set="q" data-to="0.1">0.1</button></div></div>
+                            <div class="frag-pick" role="group" aria-labelledby="fragD" data-for="flat"><span id="fragD">Diameter, <i>D</i></span>
+                                <div><button type="button" data-set="d" data-to="9">9 m</button><button type="button" data-set="d" data-to="17">17 m</button></div></div>
+                            <div class="frag-pick" role="group" aria-labelledby="fragPos" data-for="hill" hidden><span id="fragPos">Position in the hill</span>
+                                <div><button type="button" data-set="pos" data-to="Top">Top</button><button type="button" data-set="pos" data-to="Mid">Middle</button><button type="button" data-set="pos" data-to="Bot">Bottom</button></div></div>
+                        </div>
+                        <label class="frag-check" data-for="hill" hidden><input type="checkbox" id="fragCompare">Compare with the equivalent flat-terrain tunnel</label>
+                    </div>
+                    <svg class="frag-sketch" viewBox="0 0 270 104" aria-hidden="true"></svg>
+                </div>
+                <div class="frag-body">
+                    <div>
+                        <div class="frag-plot">
+                            <svg role="img" aria-label="Probability of minor, moderate, extensive and collapse damage against effective peak ground acceleration. The values are listed below the plot."></svg>
+                            <input class="frag-range" type="range" min="0.05" max="1.6" step="any" aria-label="Effective peak ground acceleration, in g">
+                        </div>
+                        <p class="frag-key" hidden><span><i></i>Hill</span><span><i></i>Equivalent flat terrain</span></p>
+                    </div>
+                    <div>
+                        <div class="frag-now"><span></span><button type="button">Set to MCE</button></div>
+                        <ul class="frag-list"></ul>
+                    </div>
+                </div>
+                <details class="frag-about">
+                    <summary>Values and definitions<i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                    <table>
+                        <thead><tr><th scope="col">Damage state</th><th scope="col"><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub></th><th scope="col"><i>θ</i> (g)</th><th scope="col"><i>β</i></th><th scope="col">At MCE</th></tr></thead>
+                    </table>
+                    <p><i>P</i>(DS ≥ ds<sub><i>i</i></sub> | EPGA) = Φ[ln(EPGA/<i>θ<sub>i</sub></i>)/<i>β<sub>i</sub></i>], where <i>θ</i> is the median EPGA and <i>β</i> the total dispersion of each damage state.</p>
+                    <p><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub> is the ratio of bending moment demand to capacity in the lining. EPGA, the effective peak ground acceleration, is the 5%-damped spectral acceleration at 0.01 s. MCE is the maximum considered earthquake. <i>D</i> is the equivalent diameter of the horseshoe-shaped tunnel.</p>
+                    <p>The curves are specific to the site (Seismic Zone V, Uttarakhand), tunnels and linings analysed. Other sites need their own analysis.</p>
+                    <p class="frag-source"></p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ======== RESEARCH PROJECTS — Add/remove cards below ========
+             To add a new project:
+             1. Copy any <div class="project-card">...</div> block
+             2. Paste below the last project-card
+             3. Edit the title, description, and meta info
+             4. For funded projects, add badge:
+                <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Funded — ₹Amount</span>
+             5. Cards sit in a grid (three across on wide screens). class="project-card featured"
+                makes a card span the full width; use it for the main current project.
+        ======== -->
+        <div class="subsection fade-in">
+            <h2 class="subsection-title"><i class="fas fa-project-diagram"></i>Research Projects</h2>
+            <div class="projects-grid">
+
+            <div class="project-card featured">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                    <h3>Seismic Vulnerability of Tunnels in Himalayas</h3>
+                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Funded — ₹8.3 Million</span>
+                </div>
+                <p>A major research project granted by the Ministry of Road Transport and Highways (MoRTH), Government of India, based on his doctoral thesis. The project aims to develop comprehensive seismic vulnerability models for highway tunnels in the Himalayan region.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-user"></i> PI: Prof. Yogendra Singh; Co-PI: Prof. Mahendra Singh</span>
+                    <span><i class="fas fa-university"></i> IIT Roorkee</span>
+                    <span><i class="fas fa-calendar"></i> 2025 – 2028 (ongoing)</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Effect of High-Speed Train Induced Local Liquefaction around Piles</h3>
+                <p>Investigated the effects of high-speed train induced vibrations on local liquefaction behaviour around pile foundations using PLAXIS 3D numerical modelling.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-user"></i> Supervisor: Prof. K. Muthukkumaran</span>
+                    <span><i class="fas fa-university"></i> NIT Tiruchirappalli</span>
+                    <span><i class="fas fa-calendar"></i> 2018</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+				<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                    <h3>Variation in Unsaturated Shear Strength in Residual Soil Slopes across Singapore</h3>
+                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
+                </div>
+                <p>Studied the effect of spatial variation in unsaturated shear strength parameters on the stability of residual soil slopes across Singapore.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-user"></i> Supervisor: Prof. Harianto Rahardjo</span>
+                    <span><i class="fas fa-university"></i> NTU, Singapore</span>
+                    <span><i class="fas fa-calendar"></i> 2017</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+				<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                    <h3>Local Site Effects for a Site Located at Goa City using FLAC 2D</h3>
+                    <span class="badge badge-green" style="font-size:0.72rem;padding:3px 10px">Internship</span>
+                </div>
+                <p>Conducted numerical studies on local site effects using FLAC 2D to understand seismic site response for geotechnical applications.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-user"></i> Supervisor: Prof. A. Boominathan</span>
+                    <span><i class="fas fa-university"></i> IIT Madras</span>
+                    <span><i class="fas fa-calendar"></i> 2016</span>
+                </div>
+            </div>
+
+            <!-- ADD NEW PROJECT HERE -->
+            </div><!-- /projects-grid -->
+        </div>
+
+        <!-- ======== PROFESSIONAL MEMBERSHIPS — a fold-out, closed until clicked ========
+             To add a society, copy one <div class="mem-item">...</div> line in the list below.
+             The one-line preview beside the title is made by the script from these lines. -->
+        <div class="subsection fade-in">
+            <details class="fold" id="memberships">
+                <summary>
+                    <span class="fold-title"><i class="fas fa-id-card" aria-hidden="true"></i>Professional Memberships</span>
+                    <span class="fold-preview" aria-hidden="true"></span>
+                    <i class="fas fa-chevron-down fold-chev" aria-hidden="true"></i>
+                </summary>
+                <div class="fold-body">
+                    <div class="membership-grid">
+                        <div class="mem-item"><i class="fas fa-circle-check"></i><span>International Society for Rock Mechanics and Rock Engineering (ISRM)</span></div>
+                        <div class="mem-item"><i class="fas fa-circle-check"></i><span>Indian Geotechnical Society (LM-4577)</span></div>
+                        <div class="mem-item"><i class="fas fa-circle-check"></i><span>Indian Society of Earthquake Technology (LM-1852)</span></div>
+                        <div class="mem-item"><i class="fas fa-circle-check"></i><span>Indian Society for Rock Mechanics and Tunnelling Technology (LM-2280)</span></div>
+                        <!-- a membership that has ended: add mem-past and the years; the one-line preview leaves it out -->
+                        <div class="mem-item mem-past"><i class="fas fa-circle-check"></i><span>International Society for Soil Mechanics and Geotechnical Engineering (ISSMGE), 2022–2025</span></div>
+                        <div class="mem-item mem-past"><i class="fas fa-circle-check"></i><span>Society for Earthquake and Civil Engineering Dynamics (SECED), former student member</span></div>
+                        <!-- To add:
+                        <div class="mem-item"><i class="fas fa-circle-check"></i><span>New Society Name (Membership ID)</span></div>
+                        -->
+                    </div>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</section>

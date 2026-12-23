@@ -3,7 +3,7 @@
 # Redirects to the newest CV_YYYY-MM-DD.pdf (see _includes/latest-cv.html). Do not edit by hand.
 ---
 {%- include latest-cv.html -%}
-{%- if latest_cv_path != "" -%}{%- assign target = latest_cv_path -%}{%- else -%}{%- assign target = "/#contact" -%}{%- endif -%}
+{%- if latest_cv_path != "" -%}{%- assign target = latest_cv_path -%}{%- else -%}{%- assign target = "/contact/" -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>

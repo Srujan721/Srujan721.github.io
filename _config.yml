@@ -3,6 +3,9 @@
 # (assets/gallery/, see gallery/README.md), so the uploads themselves are not published.
 # scholar/ holds saved copies of the Google Scholar profile page, read by tools/build_scholar.py into
 # assets/scholar/scholar.json (see scholar/README.md); they are not published either.
+# The address of the site. With a domain of your own: change it here, and set the domain in the repository settings (Pages).
+url: "https://srujan721.github.io"
 exclude:
   - gallery
   - scholar
+  - README.md

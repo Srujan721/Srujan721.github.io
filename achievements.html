@@ -1,0 +1,233 @@
+---
+layout: site
+permalink: /achievements/
+title: "Achievements | Srujan Chalavadi"
+description: "Awards, scholarships, competitions, presentations and training of Srujan Chalavadi, including the PMRF and the ISRM Best Paper Award at ARMS13."
+---
+<!-- ==============================================================
+     ACHIEVEMENTS SECTION
+     Contains: Selected Honours (made automatically) and All Achievements by Year.
+
+     HOW IT WORKS
+     - Every achievement is ONE <li> entry inside its year below; nothing else needs editing.
+     - "Selected Honours" shows the 6 newest entries that carry data-featured (newest year first).
+       Mark a new notable entry with data-featured: older ones then leave the cards but stay in
+       their year, marked with a star. The number of cards is set by data-max="6" below.
+     - Years start folded and open with a click. The filter buttons, the coloured dots beside each year
+       and the one-line preview are made by the script from these entries.
+
+     TO ADD AN ACHIEVEMENT
+     1. Find its year below. For a new year, copy the YEAR TEMPLATE to the top of the list
+        (keep years newest first).
+     2. Copy the ENTRY TEMPLATE into that year's <ul class="ach-list"> and set:
+        data-cat       award | competition | presentation | training
+                       (= Awards & Scholarships | Competitions | Presentations | Training & Workshops)
+        data-featured  optional: also show it in Selected Honours
+        icon           e.g. fa-trophy, fa-medal, fa-award, fa-certificate, fa-globe-asia, fa-scroll,
+                       fa-cogs, fa-person-chalkboard, fa-flask, fa-road
+        <h3>           the title; for a month add <span class="ach-month">Dec</span> inside it
+        <p>            one line of detail; for points use <ul class="ach-points"><li>...</li></ul>
+
+     ENTRY TEMPLATE:
+                        <li data-cat="award" data-featured>
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h3>Award Title</h3>
+                                <p>What it was for and who awarded it.</p>
+                            </div>
+                        </li>
+
+     YEAR TEMPLATE:
+                <details class="ach-year">
+                    <summary><span class="yr">2027</span></summary>
+                    <ul class="ach-list">
+                        (entries)
+                    </ul>
+                </details>
+     ============================================================== -->
+<section class="section section-alt page-first" id="achievements">
+    <div class="container">
+        <div class="fade-in">
+            <div class="section-divider"></div>
+            <h1 class="section-title">Achievements</h1>
+            <p class="section-subtitle">Honours, competitions, presentations, and training</p>
+        </div>
+
+        <!-- ======== SELECTED HONOURS — filled by the script from data-featured entries; no cards to add here ======== -->
+        <div class="subsection fade-in" id="honours" hidden>
+            <h2 class="subsection-title"><i class="fas fa-award"></i>Selected Honours</h2>
+            <div class="honours-grid" id="honoursGrid" data-max="6"></div>
+        </div>
+
+        <!-- ======== ALL ACHIEVEMENTS BY YEAR (newest year first) ======== -->
+        <div class="subsection fade-in">
+            <div class="archive-head">
+                <h2 class="subsection-title"><i class="fas fa-calendar"></i>All Achievements by Year</h2>
+                <button class="archive-toggle" id="archiveToggle" type="button" aria-controls="achArchive" aria-expanded="false" hidden><i class="fas fa-angles-down"></i><span>Expand all</span></button>
+            </div>
+            <div class="chip-row" id="archiveFilters" role="group" aria-label="Show achievements by category" hidden></div>
+
+            <div class="ach-archive" id="achArchive">
+
+                <details class="ach-year">
+                    <summary><span class="yr">2024</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="award" data-featured>
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h3>ISRM Best Paper Award</h3>
+                                <p>Received the Best Paper Award across all categories at the 13th Asian Rock Mechanics Symposium (ARMS13), held as the 2024 ISRM International Symposium, New Delhi.</p>
+                            </div>
+                        </li>
+                        <li data-cat="award" data-featured>
+                            <i class="fas fa-globe-asia"></i>
+                            <div>
+                                <h3>ISRM Early Career Forum Fund</h3>
+                                <p>Selected as one of only 8 participants across Asia to receive the International Society of Rock Mechanics Early Career Forum fund to attend ARMS13.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2023</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="competition" data-featured>
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h3>Semi-finalist — Rock Bowl</h3>
+                                <p>15th ISRM Congress 2023, Salzburg, Austria; one of 21 teams selected worldwide.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2020</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="training">
+                            <i class="fas fa-mountain"></i>
+                            <div>
+                                <h3>International School on Landslide Risk Assessment and Mitigation (LARAM)</h3>
+                                <p>Selected for the international school organized by the University of Salerno.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2018</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="award" data-featured>
+                            <i class="fas fa-medal"></i>
+                            <div>
+                                <h3>Prime Minister's Research Fellowship (PMRF)</h3>
+                                <p>Awarded a fellowship and research grant of ₹1 million, funded by the Ministry of Human Resource Development, Government of India.</p>
+                            </div>
+                        </li>
+                        <li data-cat="competition">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h3>2nd Prize — Road to Glory</h3>
+                                <p>Daksh'18, International Technical Fest, SASTRA</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2016</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="presentation">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <h3>Presented "Modified Falkirk Wheel"</h3>
+                                <p>SANGAM Project Exhibition, Pragyan'16, NIT Trichy</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2015</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="competition">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h3>1st Prize — Bridge It</h3>
+                                <p>Thatva'15, National Technical Fest, NIT Calicut</p>
+                            </div>
+                        </li>
+                        <li data-cat="competition">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h3>1st Prize — Bridge Modelling</h3>
+                                <p>Rickem'15, King's College</p>
+                            </div>
+                        </li>
+                        <li data-cat="competition">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h3>3rd Prize — Poster on Self-Cleaning Concrete</h3>
+                                <p>Vitruvius'15, M.A.M College</p>
+                            </div>
+                        </li>
+                        <li data-cat="presentation">
+                            <i class="fas fa-scroll"></i>
+                            <div>
+                                <h3>Poster Presentation — Seismic Retrofitting in Structures</h3>
+                                <p>Rickem'15, King's College</p>
+                            </div>
+                        </li>
+                        <li data-cat="training">
+                            <i class="fas fa-road"></i>
+                            <div>
+                                <h3>In-plant Training — Highway Research Station (HRS), Chennai <span class="ach-month">Dec</span></h3>
+                                <ul class="ach-points">
+                                    <li>Studied the laboratory tests adopted to determine the quality of aggregates and the index properties of soils used in road construction.</li>
+                                    <li>Performed experiments in the Bitumen, Traffic, Geotechnical, and Structural laboratories at HRS.</li>
+                                    <li>Gained exposure to technological advances in the testing equipment of the Structural Laboratory.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li data-cat="training">
+                            <i class="fas fa-person-chalkboard"></i>
+                            <div>
+                                <h3>Workshop on Structural Foundation Design and Analysis — Civil Simplified <span class="ach-month">Dec</span></h3>
+                                <p>Conducted by Civil Simplified, a startup founded by alumni of IIT Kanpur. Developed basic knowledge of SAP2000, ETABS 2015, and SAFE 2014.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2014</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="award">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h3>Central Sector Scheme of Scholarship (CSSS)</h3>
+                                <p>Awarded by the Ministry of Education, Government of India, for outstanding academic performance in Class XII examinations.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+                <details class="ach-year">
+                    <summary><span class="yr">2012</span></summary>
+                    <ul class="ach-list">
+                        <li data-cat="award">
+                            <i class="fas fa-medal"></i>
+                            <div>
+                                <h3>Best Outgoing Student Award</h3>
+                                <p>School level, S.T.B.E.M. High School, Vijayawada</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+
+            </div>
+        </div>
+
+    </div>
+</section>

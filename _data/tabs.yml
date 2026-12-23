@@ -1,0 +1,10 @@
+# The tabs of the navbar, in order. id: the section the tab leads to. link: its address.
+# To add a page: add a tab here, and a file like research.html with the same address (permalink) and section id.
+- { name: Home,            id: home,         link: "/" }
+- { name: About,           id: about,        link: "/#about" }
+- { name: Research,        id: research,     link: "/research/" }
+- { name: Software,        id: software,     link: "/software/" }
+- { name: Experience,      id: experience,   link: "/experience/" }
+- { name: Achievements,    id: achievements, link: "/achievements/" }
+- { name: Beyond Research, id: beyond,       link: "/beyond/" }
+- { name: Contact,         id: contact,      link: "/contact/" }

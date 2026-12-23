@@ -1,0 +1,70 @@
+    <!-- What Google Scholar and reference managers (Zotero, Mendeley) read -->
+    <meta name="citation_title" content="{{ page.heading | escape }}">
+    {%- for a in page.authors %}
+    <meta name="citation_author" content="{{ a.family }}, {{ a.given }}">
+    {%- if a.orcid %}
+    <meta name="citation_author_orcid" content="https://orcid.org/{{ a.orcid }}">
+    {%- endif %}
+    {%- endfor %}
+    <meta name="citation_publication_date" content="{{ page.date_published | replace: "-", "/" }}">
+    {%- if page.journal %}
+    <meta name="citation_journal_title" content="{{ page.journal | escape }}">
+    {%- endif %}
+    {%- if page.conference %}
+    <meta name="citation_conference_title" content="{{ page.conference | escape }}">
+    {%- endif %}
+    {%- if page.book %}
+    <meta name="citation_inbook_title" content="{{ page.book | escape }}">
+    {%- endif %}
+    {%- if page.volume %}
+    <meta name="citation_volume" content="{{ page.volume }}">
+    {%- endif %}
+    {%- if page.issue %}
+    <meta name="citation_issue" content="{{ page.issue }}">
+    {%- endif %}
+    {%- if page.issn %}
+    <meta name="citation_issn" content="{{ page.issn }}">
+    {%- endif %}
+    {%- if page.isbn %}
+    <meta name="citation_isbn" content="{{ page.isbn }}">
+    {%- endif %}
+    <meta name="citation_firstpage" content="{{ page.pages[0] }}">
+    <meta name="citation_lastpage" content="{{ page.pages[1] }}">
+    {%- if page.doi %}
+    <meta name="citation_doi" content="{{ page.doi }}">
+    {%- endif %}
+    {%- if page.publisher %}
+    <meta name="citation_publisher" content="{{ page.publisher | escape }}">
+    {%- endif %}
+    <meta name="citation_language" content="en">
+    <meta name="citation_abstract_html_url" content="{{ site.url }}{{ page.url }}">
+    {%- if page.pdf %}
+    <meta name="citation_pdf_url" content="{{ site.url }}{{ page.url }}{{ page.pdf }}">
+    {%- endif %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "{{ page.schema }}",
+        "@id": "{{ site.url }}{{ page.url }}#paper",
+        "headline": {{ page.heading | jsonify }},
+        "name": {{ page.heading | jsonify }},
+        "url": "{{ site.url }}{{ page.url }}",
+        "author": [
+            {%- for a in page.authors %}
+            { "@type": "Person", "name": "{{ a.given }} {{ a.family }}"{% if forloop.first %}, "@id": "{{ site.url }}/#person", "url": "{{ site.url }}/"{% endif %}{% if a.orcid %}, "sameAs": "https://orcid.org/{{ a.orcid }}"{% endif %} }{% unless forloop.last %},{% endunless %}
+            {%- endfor %}
+        ],
+        "datePublished": "{{ page.date_published }}",
+        "isPartOf": { "@type": "{% if page.journal %}Periodical{% else %}Book{% endif %}", "name": {{ page.journal | default: page.book | default: page.conference | jsonify }} },
+        {%- if page.doi %}
+        "sameAs": "https://doi.org/{{ page.doi }}",
+        {%- endif %}
+        {%- if page.pdf %}
+        "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "{{ site.url }}{{ page.url }}{{ page.pdf }}" },
+        "isAccessibleForFree": true,
+        {%- endif %}
+        "keywords": {{ page.keywords | join: ", " | jsonify }},
+        "abstract": {{ page.abstract | strip_html | jsonify }},
+        "inLanguage": "en"
+    }
+    </script>

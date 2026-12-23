@@ -1,0 +1,15 @@
+{%- comment -%}
+  How often a mark stands in one page of the site, its HTML comments left out: include.address is the page,
+  include.mark the text to count, include.noun the word after the number (plural adds "s").
+  Used by the badges on the home page.
+{%- endcomment -%}
+{%- assign counted = site.pages | where: "url", include.address | first -%}
+{%- assign text = "" -%}
+{%- assign chunks = counted.content | split: "<!--" -%}
+{%- for chunk in chunks -%}
+  {%- if forloop.first -%}{%- assign text = chunk -%}
+  {%- else -%}{%- assign after = chunk | split: "-->" -%}{%- assign text = text | append: after[1] -%}{%- endif -%}
+{%- endfor -%}
+{%- assign pieces = text | split: include.mark -%}
+{%- assign number = pieces.size | minus: 1 -%}
+{{- number }} {{ include.noun }}{% unless number == 1 %}s{% endunless -%}

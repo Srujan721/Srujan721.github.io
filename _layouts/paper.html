@@ -1,0 +1,44 @@
+---
+layout: site
+---
+{%- comment -%}
+  The page of one paper, filled in from the lines at the top of papers/<name>/index.html.
+  To add a paper: copy one of those folders, change the lines, and link the page from research.html.
+{%- endcomment -%}
+<section class="section page-first paper" id="paper" data-tab="research">
+    <div class="container">
+        <a class="paper-up" href="/research/"><i class="fas fa-chevron-left" aria-hidden="true"></i>Research</a>
+        <p class="paper-kind">{{ page.kind }}</p>
+        <h1 class="paper-title">{{ page.heading }}</h1>
+        <p class="paper-authors">{% for a in page.authors %}{% if forloop.first %}<strong>{{ a.given }} {{ a.family }}</strong>{% else %}{{ a.given }} {{ a.family }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+        <p class="paper-in">{{ page.published }}</p>
+        {%- if page.award %}
+        <p class="paper-award"><i class="fas fa-trophy" aria-hidden="true"></i>{{ page.award }}</p>
+        {%- endif %}
+        <div class="paper-links">
+            {%- if page.pdf %}
+            <a class="btn btn-download" href="{{ page.url }}{{ page.pdf }}"><i class="fas fa-file-alt" aria-hidden="true"></i>Full text (PDF)</a>
+            {%- endif %}
+            {%- for l in page.links %}
+            <a class="btn btn-ghost" href="{{ l.address }}"{% unless l.address contains "/research/" %} target="_blank" rel="noopener"{% endunless %}><i class="fas {{ l.icon }}" aria-hidden="true"></i>{{ l.text }}</a>
+            {%- endfor %}
+        </div>
+        {%- if page.pdf %}
+        <p class="paper-note">The PDF is the accepted manuscript ({{ page.pdf_size }}). This version of the {{ page.am_word }} has been accepted for publication, after peer review (when applicable) but is not the Version of Record and does not reflect post-acceptance improvements, or any corrections. The Version of Record is available online at: <a href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">https://doi.org/{{ page.doi }}</a>. Use of this Accepted Version is subject to the publisher’s <a href="https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms" target="_blank" rel="noopener">Accepted Manuscript terms of use</a>.</p>
+        {%- endif %}
+
+        <h2 class="paper-head">Abstract</h2>
+        <p class="paper-text">{{ page.abstract }}</p>
+        <p class="paper-keys"><strong>Keywords:</strong> {{ page.keywords | join: ", " }}</p>
+
+        <h2 class="paper-head">How to cite</h2>
+        <div class="paper-cite">
+            <p id="citeText">{{ page.reference }}</p>
+            <button type="button" class="paper-copy" data-copy="#citeText">Copy reference</button>
+        </div>
+        <div class="paper-cite">
+            <pre id="citeBib" tabindex="0" aria-label="BibTeX entry">{{ page.bibtex | escape }}</pre>
+            <button type="button" class="paper-copy" data-copy="#citeBib">Copy BibTeX</button>
+        </div>
+    </div>
+</section>

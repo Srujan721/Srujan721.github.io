@@ -1,6 +1,6 @@
 # Citations from Google Scholar
 
-The **Citations** card beside the **Research** heading on <https://srujan721.github.io/#research> (citations, h-index and i10-index) shows the figures of the Google Scholar profile <https://scholar.google.com/citations?user=x21rKZAAAAAJ&hl=en>. They are kept in `assets/scholar/scholar.json`, which `tools/build_scholar.py` writes from the profile page.
+The **Citations** card beside the **Research** heading on <https://srujan721.github.io/research/> (citations, h-index and i10-index) shows the figures of the Google Scholar profile <https://scholar.google.com/citations?user=x21rKZAAAAAJ&hl=en>. They are kept in `assets/scholar/scholar.json`, which `tools/build_scholar.py` writes from the profile page.
 
 ## Automatic updates
 

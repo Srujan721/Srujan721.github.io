@@ -1,0 +1,121 @@
+---
+layout: site
+permalink: /beyond/
+title: "Beyond Research | Srujan Chalavadi"
+description: "Touch typing, activities, photos and videos of Srujan Chalavadi."
+---
+<!-- ==============================================================
+     BEYOND RESEARCH SECTION (formerly "Gallery")
+     Contains: Extracurricular Activities, Touch Typing (speed result + video), Photos & Videos
+     ============================================================== -->
+<section class="section page-first" id="beyond">
+    <div class="container">
+        <div class="fade-in">
+            <div class="section-divider"></div>
+            <h1 class="section-title">Beyond Research</h1>
+            <p class="section-subtitle">Extracurricular activities, touch typing, photographs and videos</p>
+        </div>
+
+        <!-- ======== EXTRACURRICULAR ACTIVITIES ========
+             To add an activity: copy any <div class="activity-card">...</div> block inside activity-grid.
+             The <p> line is optional. Icon options: fa-table-tennis-paddle-ball, fa-keyboard, fa-chess,
+             fa-music, fa-futbol, fa-running, fa-camera, fa-paint-brush, fa-book-reader
+        ======== -->
+        <div class="subsection fade-in">
+            <h2 class="subsection-title"><i class="fas fa-heart"></i>Extracurricular Activities</h2>
+            <div class="activity-grid">
+
+                <div class="activity-card">
+                    <i class="fas fa-table-tennis-paddle-ball"></i>
+                    <div><h3>Badminton</h3><p>Multiple trophies at Bhawan &amp; Institute level, IIT Roorkee</p></div>
+                </div>
+                <a class="activity-card" href="#typing">
+                    <i class="fas fa-keyboard"></i>
+                    <div><h3>Touch Typing</h3><p>110 WPM</p></div>
+                </a>
+                <div class="activity-card">
+                    <i class="fas fa-chess"></i>
+                    <div><h3>Chess Enthusiast</h3></div>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-music"></i>
+                    <div><h3>Flute Player</h3></div>
+                </div>
+
+                <!-- ADD NEW ACTIVITY HERE:
+                <div class="activity-card">
+                    <i class="fas fa-icon-name"></i>
+                    <div><h3>Activity</h3><p>One line of detail (optional)</p></div>
+                </div>
+                -->
+            </div>
+        </div>
+
+        <!-- ======== TOUCH TYPING — speed result and video ========
+             Paste your links between the quotes below; an empty value keeps that part's placeholder.
+             Recommended: data-test-url plus data-test-image (clean, fast, works with every typing site).
+               data-test-url    link to your typing-test result or profile, opened in a new tab
+                                (e.g. https://monkeytype.com/profile/YOURNAME)
+               data-test-image  an image of your result or certificate: a link, or a file uploaded to this
+                                site (e.g. assets/media/typing-result.png)
+               data-test-embed  second choice: shows the result site's whole page inside this site, with
+                                its menus and buttons. Only some sites allow it: TypeRacer profiles
+                                (https://data.typeracer.com/pit/profile?user=YOURNAME), 10FastFingers and
+                                keybr do; Monkeytype, Ratatype and typing.com do not.
+               data-test-embed-scripts  leave empty: the embedded page then runs without its own scripts
+                                (no ads or trackers; TypeRacer still shows). "yes" only if it stays blank.
+               data-video       the video: a YouTube or Vimeo link or a Google Drive share link.
+                                Or leave it empty and upload the video file to the gallery folder as
+                                typing.mp4 or Touch_Typing.mp4 (or .mov etc.); it is converted for the web and used here.
+                                See gallery/README.md.
+               data-video-ratio optional: 16/9 (default) or 9/16 for a portrait phone video
+             The speed itself is the number in <span class="wpm-num">.
+        ======== -->
+        <div id="typing"><div class="subsection fade-in">
+            <h2 class="subsection-title"><i class="fas fa-keyboard"></i>Touch Typing</h2>
+            <div class="typing-wrap" id="typingFeature"
+                 data-test-url=""
+                 data-test-embed=""
+                 data-test-embed-scripts=""
+                 data-test-image=""
+                 data-video=""
+                 data-video-ratio="16/9">
+                <div class="typing-card">
+                    <p class="typing-label">Touch typing speed</p>
+                    <p class="typing-speed"><span class="wpm-num">110</span><span class="wpm-unit">WPM</span></p>
+                    <div class="typing-result" id="typingResult">
+                        <p class="typing-pending">Link to the typing-test result coming soon</p>
+                    </div>
+                </div>
+                <div class="typing-video" id="typingVideo">
+                    <div class="video-placeholder">
+                        <span class="video-placeholder-icon"><i class="fas fa-play"></i></span>
+                        <span>Video coming soon</span>
+                    </div>
+                </div>
+                <div class="typing-embed" id="typingEmbed" hidden></div>
+            </div>
+        </div></div><!-- /typing -->
+
+        <!-- ======== PHOTOS & VIDEOS ========
+             Photos: upload them to the "gallery" folder on GitHub. Videos: add a YouTube, Vimeo or
+             Google Drive link to gallery/captions.yml. Captions, places, dates and albums also go
+             there (see gallery/README.md). A GitHub Action then writes assets/gallery/gallery.json,
+             which this part reads. Nothing here needs editing. (id="gallery" keeps old links working.)
+        ======== -->
+        <div id="gallery"><div class="subsection fade-in">
+            <h2 class="subsection-title"><i class="fas fa-images"></i>Photos &amp; Videos</h2>
+            <div class="chip-row" id="galleryFilters" role="group" aria-label="Show photos and videos by album" hidden></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <div class="gallery-more" id="galleryMoreWrap" hidden>
+                <button class="btn btn-ghost" id="galleryMore" type="button">Show more</button>
+            </div>
+            <!-- Shown until the first photo or video is added -->
+            <div class="gallery-empty" id="galleryEmpty">
+                <div class="gallery-empty-icon"><i class="fas fa-camera"></i></div>
+                <h3>Photos and videos coming soon</h3>
+                <p>Photographs and videos from conferences, field visits, and academic events will be added here.</p>
+            </div>
+        </div></div><!-- /gallery -->
+    </div>
+</section>

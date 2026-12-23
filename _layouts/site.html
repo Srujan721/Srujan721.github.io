@@ -1,0 +1,113 @@
+{%- comment -%}
+  The frame of every page: what stands in the head, the navbar, the footer, the photo viewer.
+  The content is in the page files (index.html, research.html, ...); the tabs are in _data/tabs.yml.
+{%- endcomment -%}
+{%- assign here = page.url -%}
+{%- if page.layout == "paper" -%}{%- assign here = "/research/" -%}{%- endif -%}
+{%- assign stamp = site.time | date: "%Y%m%d%H%M%S" -%}
+{%- assign address = site.url | append: page.url -%}
+{%- assign preview = site.url | append: "/images/preview.jpg" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%- if page.url == "/" %}
+    <!-- Addresses from before December 2026, when all pages were parts of this one (/#research, /#gallery, ...) -->
+    <script>(function(h,m){if(m[h]){document.documentElement.style.visibility='hidden';location.replace(m[h])}})(location.hash.slice(1),{research:'/research/',fragility:'/research/#fragility',memberships:'/research/#memberships',software:'/software/',experience:'/experience/',achievements:'/achievements/',honours:'/achievements/#honours',beyond:'/beyond/',typing:'/beyond/#typing',gallery:'/beyond/#gallery',contact:'/contact/'})</script>
+    {%- elsif page.layout == "site" %}
+    <script>document.documentElement.classList.add('pg-start')</script>
+    {%- endif %}
+    <title>{{ page.title | escape }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Srujan Chalavadi">
+    <link rel="canonical" href="{{ address }}">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0D1620">
+    <meta name="google-site-verification" content="fG7YOPW0YSbJ-6yq82hWd05TIULwnqLzc-fW2ZHEDsk">
+    <!-- What WhatsApp, LinkedIn and others show with a link (the picture: images/preview.jpg, 1200 x 630) -->
+    <meta property="og:site_name" content="Srujan Chalavadi">
+    <meta property="og:type" content="{% if page.url == "/" %}profile{% elsif page.layout == "paper" %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ address }}">
+    <meta property="og:image" content="{{ preview }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dr. Sai Srujan Kumar Chalavadi, researcher in rock mechanics and earthquake engineering, IIT Roorkee">
+    <meta name="twitter:card" content="summary_large_image">
+    {%- if page.url == "/" %}
+    <!-- Load the photo needed for the first screen early -->
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/photo-212.webp 212w, /assets/img/photo-265.webp 265w, /assets/img/photo-318.webp 318w, /assets/img/photo-371.webp 371w, /assets/img/photo-424.webp 424w, /assets/img/photo-530.webp 530w, /assets/img/photo-636.webp 636w" imagesizes="(max-width: 520px) 172px, 212px" fetchpriority="high">
+    {%- endif %}
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fa-solid-900-subset.woff2" as="font" type="font/woff2" crossorigin>
+    {%- if page.url == "/" %}
+    <link rel="preload" href="/assets/fonts/fa-brands-400-subset.woff2" as="font" type="font/woff2" crossorigin>
+    {%- endif %}
+    <script src="/assets/site.js?v={{ stamp }}" defer></script>
+    {%- if page.url == "/" %}
+    <!-- Structured data for Google: who the site is about -->
+{% include person.html -%}
+    {%- elsif page.layout == "paper" %}
+{% include paper-head.html -%}
+    {%- endif %}
+    <style>
+{% include site.css -%}
+    </style>
+</head>
+<body>
+
+<!-- Skip link: shown only when reached with the Tab key; jumps past the navbar to the content -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- NAVBAR: the tabs are listed in _data/tabs.yml -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo"><span class="logo-text">S<span class="logo-dot">.</span> Chalavadi</span></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            {%- for tab in site.data.tabs %}
+            <a href="{{ tab.link }}" data-id="{{ tab.id }}"{% if tab.link == here %} class="active" aria-current="page"{% endif %}>{{ tab.name }}</a>
+            {%- endfor %}
+            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</nav>
+
+<main id="main">
+{{ content }}
+</main>
+
+<!-- FOOTER: the year updates by itself -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; <span id="footerYear">{{ site.time | date: "%Y" }}</span> Dr. Sai Srujan Kumar Chalavadi. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- ===== PHOTO VIEWER (opened from the Gallery; arrow keys, swipe, Esc) ===== -->
+<dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close photo viewer"><i class="fas fa-xmark"></i></button>
+    <figure class="lb-figure">
+        <img class="lb-img" id="lbImg" alt="">
+        <div class="lb-video" id="lbVideo" hidden></div>
+        <figcaption class="lb-cap"><span class="lb-title" id="lbTitle"></span><span class="lb-meta" id="lbMeta"></span></figcaption>
+    </figure>
+    <span class="lb-count" id="lbCount"></span>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+</dialog>
+
+<!-- ===== SCROLL TO TOP BUTTON ===== -->
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+</body>
+</html>
