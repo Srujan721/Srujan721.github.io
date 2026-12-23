@@ -3,7 +3,7 @@
 (function () {
   const KEY = 'rentdiary.v1';
   const PREV_KEY = 'rentdiary.beforeRestore';
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.1.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
@@ -38,9 +38,14 @@
 
   // ---------- navigation ----------
   const state = { tab: 'home', detail: null, range: { preset: 'thisMonth' } };
-  function go(tab, detail) { state.tab = tab; state.detail = detail || null; render(); window.scrollTo(0, 0); }
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(tab, detail, anim) {
+    state.tab = tab; state.detail = detail || null;
+    render(anim || (detail ? 'push' : 'fade'));
+    window.scrollTo(0, 0);
+  }
 
-  function render() {
+  function render(anim) {
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
     const v = $('#view');
     let html = '';
@@ -52,15 +57,34 @@
     else if (state.tab === 'reports') html = viewReports();
     else html = viewMore();
     v.innerHTML = html;
+    if (anim && !reduceMotion()) {
+      v.classList.remove('anim-push', 'anim-pop', 'anim-fade');
+      void v.offsetWidth;
+      v.classList.add('anim-' + anim);
+    }
   }
 
   function topbar(title, opts = {}) {
-    return `<div class="topbar">
-      ${opts.back ? `<button class="tb-btn" data-act="back" aria-label="Back">‹ ${esc(opts.back)}</button>` : '<span></span>'}
-      <h1>${esc(title)}</h1>
-      ${opts.add ? `<button class="tb-btn add" data-act="${opts.add}" aria-label="Add">＋</button>` : '<span></span>'}
-    </div>`;
+    if (opts.back) {
+      return `<div class="navbar"><button class="back-btn" data-act="back" aria-label="Back to ${esc(opts.back)}">${icon('back')}<span>${esc(opts.back)}</span></button>
+        <h1>${esc(title)}</h1><span></span></div>`;
+    }
+    return `<header class="pagehead"><div>${opts.sub ? `<p class="eyebrow">${esc(opts.sub)}</p>` : ''}<h1>${esc(title)}</h1></div>
+      ${opts.add ? `<button class="round-btn" data-act="${opts.add}" aria-label="Add">${icon('plus')}</button>` : ''}</header>`;
   }
+  const ICONS = {
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    share: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/>',
+    addbox: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+    dots: '<circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/>',
+    download: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    chev: '<path d="M9 5l7 7-7 7"/>'
+  };
+  const icon = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const chip = (cls, text) => `<span class="chip ${cls}">${esc(text)}</span>`;
   function dueChip(d) {
     if (d.status === 'paid') return chip('green', 'Received');
@@ -77,23 +101,25 @@
     const mFrom = t0.slice(0, 8) + '01';
     const { y, m } = RD.parse(t0); const mTo = RD.toStr(y, m, RD.dim(y, m));
     const r = RD.report(db, mFrom, mTo, t0);
-    let html = topbar('Rent & EMI Diary');
-    html += `<p class="sub">${esc(fmtDate(t0, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</p>`;
-    if (isIOS() && !isStandalone()) html += installCard();
+    let html = topbar('Rent & EMI Diary', { sub: fmtDate(t0, { weekday: 'long', day: 'numeric', month: 'long' }) });
+    html += `<div data-install-slot>${installCard()}</div>`;
     html += backupBanner();
     if (!db.tenants.length && !db.emis.length) {
       html += `<div class="card empty"><h2>Welcome</h2><p>Start by adding the rents you receive and the EMIs that are debited from your bank.</p>
-        <button class="btn primary" data-act="add-tenant">＋ Add a rent</button>
-        <button class="btn" data-act="add-emi">＋ Add an EMI</button></div>`;
+        <div class="btns row2"><button class="btn primary" data-act="add-tenant">${icon('plus')}Add a rent</button>
+        <button class="btn" data-act="add-emi">${icon('plus')}Add an EMI</button></div></div>`;
       return html;
     }
-    html += `<div class="stats">
-      <div class="stat"><span>Received this month</span><b class="green-t">${money(r.received)}</b></div>
-      <div class="stat"><span>Rent pending</span><b class="${r.pendingPast ? 'red-t' : ''}">${money(sumPending())}</b></div>
-      <div class="stat"><span>EMIs this month</span><b class="amber-t">${money(r.emiTotal + r.emiFuture)}</b></div>
-    </div>`;
+    const pend = sumPending();
+    html += `<div class="hero">
+      <p class="hero-l">Rent received in ${esc(fmtDate(t0, { month: 'long' }))}</p>
+      <p class="hero-big">${money(r.received)}</p>
+      <div class="hero-row">
+        <div><span>Rent pending</span><b>${money(pend)}</b></div>
+        <div><span>EMIs this month</span><b>${money(r.emiTotal + r.emiFuture)}</b></div>
+      </div></div>`;
     html += `<h2 class="sec">Needs attention</h2>`;
-    if (!h.attention.length) html += `<div class="card muted-c">No rent is late. 👍</div>`;
+    if (!h.attention.length) html += `<div class="card muted-c ok-c">${icon('check')}No rent is late.</div>`;
     else html += `<div class="list">` + h.attention.map(x => `
       <div class="row" data-act="open-tenant" data-id="${x.t.id}">
         <div class="row-main"><b>${esc(x.t.name)}</b><small>Due ${esc(fmtDate(x.d.date))} · ${money(x.d.balance)}${x.d.partial ? ' left' : ''}</small></div>
@@ -113,10 +139,55 @@
     return html;
   }
   function sumPending() { return db.tenants.reduce((s, t) => s + RD.tenantSummary(db, t).pending, 0); }
+  // ---------- install ----------
+  let deferredPrompt = null, installedHere = false;
+  const ua = navigator.userAgent;
+  const isAndroid = () => /Android/i.test(ua);
+  const iosBrowser = () => /CriOS/.test(ua) ? 'chrome' : /FxiOS|EdgiOS|OPiOS/.test(ua) ? 'other' : 'safari';
   function installCard() {
-    return `<div class="card info"><b>Install on your iPhone</b>
-      <p>Tap the Share button <span class="kbd">⬆︎</span> in Safari, then <b>Add to Home Screen</b>. Open the app from the new icon and enter your rents there.</p>
-      <p class="small">Data entered here in Safari stays separate from the Home Screen app.</p></div>`;
+    if (isStandalone()) return '';
+    try { if (sessionStorage.getItem('rentdiary.hideInstall')) return ''; } catch (e) { /* ignore */ }
+    const head = t => `<div class="install-head"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>${t}</b><small>Works offline. Your entries stay on this phone.</small></div>
+      <button class="x-btn" data-act="hide-install" aria-label="Hide">${icon('close')}</button></div>`;
+    if (isIOS()) {
+      const b = iosBrowser();
+      const shareWhere = b === 'chrome' ? 'in the address bar at the top' : 'at the bottom of Safari';
+      if (b === 'other') return `<div class="card install">${head('Install Rent Diary')}<p>Open this page in <b>Safari</b>, then tap Share and <b>Add to Home Screen</b>.</p></div>`;
+      return `<div class="card install">${head('Install Rent Diary on your iPhone')}
+        <ol class="steps">
+          <li><span class="n">1</span><span>Tap the Share button ${icon('share', 'inl')} ${shareWhere}.</span></li>
+          <li><span class="n">2</span><span>Scroll down and tap <b>Add to Home Screen</b> ${icon('addbox', 'inl')}.</span></li>
+          <li><span class="n">3</span><span>Tap <b>Add</b>, then open Rent Diary from the new icon.</span></li>
+        </ol>
+        <p class="small">iPhones have no install button for web apps; these steps are the way to install. Entries made in the browser tab are kept separately from the installed app.</p></div>`;
+    }
+    if (deferredPrompt) {
+      return `<div class="card install">${head('Install Rent Diary')}
+        <button class="btn primary wide" data-act="install">${icon('download')}Install app</button></div>`;
+    }
+    if (installedHere) {
+      return `<div class="card install">${head('Rent Diary is already installed')}
+        <p>Open it from your home screen or app drawer. Your entries are shared with this browser on Android.</p></div>`;
+    }
+    return `<div class="card install">${head('Install Rent Diary')}
+      <ol class="steps">
+        <li><span class="n">1</span><span>Tap the browser menu ${icon('dots', 'inl')} at the top right.</span></li>
+        <li><span class="n">2</span><span>Tap <b>Install app</b> or <b>Add to Home screen</b>.</span></li>
+      </ol>
+      <p class="small">If neither appears, the app may already be installed. Look for Rent Diary on your home screen.</p></div>`;
+  }
+  function refreshInstall() { document.querySelectorAll('[data-install-slot]').forEach(el => { el.innerHTML = installCard(); }); }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; refreshInstall(); });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; installedHere = true; refreshInstall(); toast('Installed. Open Rent Diary from your home screen.'); });
+  if (navigator.getInstalledRelatedApps && !isStandalone()) {
+    navigator.getInstalledRelatedApps().then(list => { if (list && list.length) { installedHere = true; refreshInstall(); } }).catch(() => {});
+  }
+  async function doInstall() {
+    if (!deferredPrompt) { refreshInstall(); return; }
+    const p = deferredPrompt; deferredPrompt = null;
+    try { await p.prompt(); const c = await p.userChoice; if (c && c.outcome === 'accepted') installedHere = true; else deferredPrompt = null; }
+    catch (e) { console.warn(e); }
+    refreshInstall();
   }
   function backupBanner() {
     const s = db.settings;
@@ -133,7 +204,7 @@
   // ---------- Rents ----------
   function viewRents() {
     let html = topbar('Rents', { add: 'add-tenant' });
-    if (!db.tenants.length) return html + `<div class="card empty"><p>No rents added yet.</p><button class="btn primary" data-act="add-tenant">＋ Add a rent</button></div>`;
+    if (!db.tenants.length) return html + `<div class="card empty"><p>No rents added yet.</p><button class="btn primary" data-act="add-tenant">${icon('plus')}Add a rent</button></div>`;
     const groups = [['commercial', 'Commercial'], ['residential', 'Residential']];
     groups.forEach(([cat, label]) => {
       const list = db.tenants.filter(t => (t.category || 'commercial') === cat).sort((a, b) => a.name.localeCompare(b.name));
@@ -174,7 +245,7 @@
       ${t.notes ? `<p class="note">${esc(t.notes)}</p>` : ''}
       <div class="btns">
         <button class="btn primary" data-act="receive" data-id="${t.id}">Mark rent received</button>
-        <button class="btn" data-act="cal-tenant" data-id="${t.id}">📅 Add reminders to Calendar</button>
+        <button class="btn" data-act="cal-tenant" data-id="${t.id}">${icon('cal')}Add reminders to Calendar</button>
         <button class="btn" data-act="edit-tenant" data-id="${t.id}">Edit</button>
       </div></div>`;
     html += `<h2 class="sec">Rent dates <small>tap one for options</small></h2><div class="list">`;
@@ -191,7 +262,7 @@
     pays.forEach(p => {
       html += `<div class="row" data-act="pay-menu" data-id="${p.id}">
         <div class="row-main"><b>${money(p.amount)}</b><small>${esc(fmtDate(p.date))}${p.mode ? ' · ' + esc(p.mode) : ''} · for ${esc((p.dueKeys || []).map(fmtShort).join(', ') || '—')}</small>${p.note ? `<small>${esc(p.note)}</small>` : ''}</div>
-        <div class="row-end">›</div></div>`;
+        <div class="row-end">${icon('chev', 'chev')}</div></div>`;
     });
     html += `</div>`;
     html += `<button class="btn danger wide" data-act="del-tenant" data-id="${t.id}">Delete this rent</button>`;
@@ -202,7 +273,7 @@
   // ---------- EMIs ----------
   function viewEmis() {
     let html = topbar('EMIs', { add: 'add-emi' });
-    if (!db.emis.length) return html + `<div class="card empty"><p>No EMIs added yet.</p><button class="btn primary" data-act="add-emi">＋ Add an EMI</button></div>`;
+    if (!db.emis.length) return html + `<div class="card empty"><p>No EMIs added yet.</p><button class="btn primary" data-act="add-emi">${icon('plus')}Add an EMI</button></div>`;
     const list = db.emis.map(e => ({ e, s: RD.emiSummary(e) }));
     const active = list.filter(x => !x.s.ended);
     const monthly = active.reduce((s, x) => s + x.s.current, 0);
@@ -236,7 +307,7 @@
       ${s.remainingCount != null ? `<div class="kv"><span>Still to pay</span><b>${s.remainingCount} EMIs · ${money(s.remainingAmount)}</b></div>` : ''}
       ${e.notes ? `<p class="note">${esc(e.notes)}</p>` : ''}
       <div class="btns">
-        <button class="btn primary" data-act="cal-emi" data-id="${e.id}">📅 Add reminders to Calendar</button>
+        <button class="btn primary" data-act="cal-emi" data-id="${e.id}">${icon('cal')}Add reminders to Calendar</button>
         <button class="btn" data-act="edit-emi" data-id="${e.id}">Edit</button>
       </div></div>`;
     if (next.length) {
@@ -329,13 +400,13 @@
     html += `<div class="card"><h2>Reminders</h2>
       <p class="small">An iPhone web app can't send its own alerts, so the app adds reminders to your iPhone Calendar instead. Each rent gets a "Rent due" reminder on its date and a "Rent check" reminder ${esc(Number(s.graceDays) + 1)} days later. Each EMI gets a reminder ${esc(s.emiAlertDays)} days before the debit and on the day.</p>
       <p class="small">Add them once for each new rent or EMI. If you change an amount or date, delete the old event in Calendar and add it again.</p>
-      <div class="btns"><button class="btn primary" data-act="cal-all">📅 Add all reminders to Calendar</button>
+      <div class="btns"><button class="btn primary" data-act="cal-all">${icon('cal')}Add all reminders to Calendar</button>
       <button class="btn" data-act="cal-file">Save reminders as a file</button></div></div>`;
     html += `<div class="card"><h2>Settings</h2>
       <label class="field">Rent is late after (days past the due date)<select id="set-grace">${[1, 2, 3, 4, 5, 6, 7, 10].map(n => `<option ${Number(s.graceDays) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="field">Remind about EMIs this many days before<select id="set-emi">${[1, 2, 3, 4, 5, 7].map(n => `<option ${Number(s.emiAlertDays) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="field">Reminder time<input type="time" id="set-time" value="${esc(s.alertTime)}"></label></div>`;
-    if (isIOS() && !isStandalone()) html += installCard();
+    html += `<div data-install-slot>${installCard()}</div>`;
     html += `<div class="card"><h2>About</h2><p class="small">Rent & EMI Diary ${APP_VERSION}. Everything you enter stays on this phone; nothing is sent anywhere unless you save a backup.</p>
       <button class="btn danger" data-act="wipe">Delete all data</button></div>`;
     return html;
@@ -345,7 +416,7 @@
   let sheetOnSubmit = null;
   function openSheet(title, body, onMount) {
     const sh = $('#sheet');
-    sh.innerHTML = `<div class="sheet-head"><button class="tb-btn" data-act="close-sheet">Cancel</button><h3>${esc(title)}</h3><span></span></div><div class="sheet-body">${body}</div>`;
+    sh.innerHTML = `<div class="grab"></div><div class="sheet-head"><button class="tb-btn" data-act="close-sheet">Cancel</button><h3>${esc(title)}</h3><span></span></div><div class="sheet-body">${body}</div>`;
     sh.hidden = false; $('#sheet-backdrop').hidden = false;
     requestAnimationFrame(() => { sh.classList.add('open'); $('#sheet-backdrop').classList.add('open'); });
     document.body.classList.add('noscroll');
@@ -354,7 +425,7 @@
   function closeSheet() {
     const sh = $('#sheet'); sh.classList.remove('open'); $('#sheet-backdrop').classList.remove('open');
     document.body.classList.remove('noscroll'); sheetOnSubmit = null;
-    setTimeout(() => { sh.hidden = true; $('#sheet-backdrop').hidden = true; sh.innerHTML = ''; }, 220);
+    setTimeout(() => { if (sh.classList.contains('open')) return; sh.hidden = true; $('#sheet-backdrop').hidden = true; sh.innerHTML = ''; }, 380);
   }
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.hidden = false; t.classList.add('show');
@@ -540,7 +611,7 @@
   function offerCalendar(kind, id) {
     setTimeout(() => {
       openSheet('Add reminders?', `<p>Add ${kind === 'tenant' ? 'the rent due and rent check reminders' : 'the EMI reminders'} to your iPhone Calendar so you get an alert.</p>
-        <button class="btn primary wide" data-act="${kind === 'tenant' ? 'cal-tenant' : 'cal-emi'}" data-id="${id}">📅 Add to Calendar</button>
+        <button class="btn primary wide" data-act="${kind === 'tenant' ? 'cal-tenant' : 'cal-emi'}" data-id="${id}">${icon('cal')}Add to Calendar</button>
         <button class="btn wide" data-act="close-sheet">Not now</button>`);
     }, 300);
   }
@@ -624,7 +695,7 @@
     if (el.tagName === 'A') return;
     ev.stopPropagation();
     switch (act) {
-      case 'back': go(state.tab); break;
+      case 'back': go(state.tab, null, 'pop'); break;
       case 'tab': closeSheetNow(); go(el.dataset.tab); break;
       case 'add-tenant': tenantForm(); break;
       case 'edit-tenant': tenantForm(db.tenants.find(x => x.id === id)); break;
@@ -657,6 +728,8 @@
         confirmSheet('Are you sure?', 'This cannot be undone.', 'Yes, delete everything', true, () => { db = RD.blank(); save(false); closeSheet(); go('home'); });
       }); break;
       case 'close-sheet': closeSheet(); break;
+      case 'install': doInstall(); break;
+      case 'hide-install': try { sessionStorage.setItem('rentdiary.hideInstall', '1'); } catch (e) { /* ignore */ } refreshInstall(); break;
       case 'sheet-ok': if (sheetOnSubmit) sheetOnSubmit(); break;
     }
   });
