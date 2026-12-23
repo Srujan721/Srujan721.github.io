@@ -38,4 +38,6 @@ Until then all pages were parts of one page (`/#research`, `/#gallery`). Those l
 
 ## A domain of your own
 
-Set the domain under Settings → Pages, change `url` in `_config.yml`, and nothing else: all other addresses follow. The pages of other repositories (`/DARTS/`, `/Rama-Sai-Traders/`) move to the new domain as well; the old addresses redirect.
+Set the domain under Settings → Pages and change `url` in `_config.yml`; all other addresses follow, and the old ones redirect.
+
+First save a backup in Rent Diary (`/rent-diary/`): it keeps its entries in the phone, under the present address. After the change, install it again from the new address and restore the backup. The shop (`ramasaitraders.github.io`) is not affected.
