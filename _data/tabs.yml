@@ -7,4 +7,3 @@
 - { name: Experience,      id: experience,   link: "/experience/" }
 - { name: Achievements,    id: achievements, link: "/achievements/" }
 - { name: Beyond Research, id: beyond,       link: "/beyond/" }
-- { name: Contact,         id: contact,      link: "/contact/" }

@@ -155,9 +155,9 @@ description: "Papers with free full texts, interactive seismic fragility curves 
                                 <div class="frag-picks">
                                     <div class="frag-pick" role="group" aria-labelledby="fragLand"><span id="fragLand">Terrain</span>
                                         <div><button type="button" data-set="land" data-to="flat">Flat ground</button><button type="button" data-set="land" data-to="hill">Hill</button></div></div>
-                                    <div class="frag-pick" role="group" aria-labelledby="fragQ"><span id="fragQ">Rock mass quality, <i>Q</i></span>
+                                    <div class="frag-pick" role="group" aria-labelledby="fragQ"><span id="fragQ">Rock mass quality, <var>Q</var></span>
                                         <div><button type="button" data-set="q" data-to="0.01">0.01</button><button type="button" data-set="q" data-to="0.1">0.1</button></div></div>
-                                    <div class="frag-pick" role="group" aria-labelledby="fragD" data-for="flat"><span id="fragD">Diameter, <i>D</i></span>
+                                    <div class="frag-pick" role="group" aria-labelledby="fragD" data-for="flat"><span id="fragD">Diameter, <var>D</var></span>
                                         <div><button type="button" data-set="d" data-to="9">9 m</button><button type="button" data-set="d" data-to="17">17 m</button></div></div>
                                     <div class="frag-pick" role="group" aria-labelledby="fragPos" data-for="hill" hidden><span id="fragPos">Position in the hill</span>
                                         <div><button type="button" data-set="pos" data-to="Top">Top</button><button type="button" data-set="pos" data-to="Mid">Middle</button><button type="button" data-set="pos" data-to="Bot">Bottom</button></div></div>
@@ -168,11 +168,11 @@ description: "Papers with free full texts, interactive seismic fragility curves 
                         </div>
                         <div class="frag-body">
                             <div>
+                                <div class="frag-over"><p class="frag-models"></p><ul class="frag-legend" aria-hidden="true"></ul></div>
                                 <div class="frag-plot">
                                     <svg role="img" aria-label="Probability of minor, moderate, extensive and collapse damage against effective peak ground acceleration. The values are listed below the plot."></svg>
                                     <input class="frag-range" type="range" min="0.05" max="1.6" step="any" aria-label="Effective peak ground acceleration, in g">
                                 </div>
-                                <p class="frag-key" hidden><span><i></i>Hill</span><span><i></i>Equivalent flat terrain</span></p>
                             </div>
                             <div>
                                 <div class="frag-now"><span></span><button type="button">Set to MCE</button></div>
@@ -182,11 +182,29 @@ description: "Papers with free full texts, interactive seismic fragility curves 
                         <details class="frag-about">
                             <summary>Values and definitions<i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
                             <table>
-                                <thead><tr><th scope="col">Damage state</th><th scope="col"><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub></th><th scope="col"><i>θ</i> (g)</th><th scope="col"><i>β</i></th><th scope="col">At MCE</th></tr></thead>
+                                <thead><tr><th scope="col">Damage state</th><th scope="col"><var>M</var><sub>d</sub>/<var>M</var><sub>c</sub></th><th scope="col"><var>θ<sub>i</sub></var> (<var>g</var>)</th><th scope="col"><var>β<sub>i</sub></var></th><th scope="col">At MCE</th></tr></thead>
                             </table>
-                            <p><i>P</i>(DS ≥ ds<sub><i>i</i></sub> | EPGA) = Φ[ln(EPGA/<i>θ<sub>i</sub></i>)/<i>β<sub>i</sub></i>], where <i>θ</i> is the median EPGA and <i>β</i> the total dispersion of each damage state.</p>
-                            <p><i>M</i><sub>d</sub>/<i>M</i><sub>c</sub> is the ratio of bending moment demand to capacity in the lining. EPGA, the effective peak ground acceleration, is the 5%-damped spectral acceleration at 0.01 s. MCE is the maximum considered earthquake. <i>D</i> is the equivalent diameter of the horseshoe-shaped tunnel.</p>
-                            <p>The curves are specific to the site (Seismic Zone V, Uttarakhand), tunnels and linings analysed. Other sites need their own analysis.</p>
+                            <!-- Symbols: <var> for a quantity (italic); subscripts that only describe (d, c, f), units and functions stay upright -->
+                            <dl class="frag-defs">
+                                <dt>Fragility function</dt>
+                                <dd><p class="eq" role="math" aria-label="P of DS at or above DS i, given EPGA, equals Phi of: natural logarithm of EPGA over theta i, divided by beta i"><span><var>P</var>(DS ≥ DS<sub><var>i</var></sub> | EPGA)</span> <span>= Φ[ln(EPGA/<var>θ<sub>i</sub></var>)/<var>β<sub>i</sub></var>]</span></p>
+                                    Φ is the standard normal cumulative distribution function, <var>θ<sub>i</sub></var> the median EPGA and <var>β<sub>i</sub></var> the total lognormal standard deviation (dispersion) of damage state DS<sub><var>i</var></sub>.
+                                    <span data-for="flat">Publication 1 writes them as IM<sub>DS<var>i</var></sub> and <var>β</var><sub>tot,DS<var>i</var></sub>.</span><span data-for="hill" hidden>Publication 2 writes them as <span class="bar"><var>I</var><sub>DS<var>i</var></sub></span> and <var>σ</var><sub>tot,DS<var>i</var></sub>.</span></dd>
+                                <dt>Dispersion</dt>
+                                <dd><p class="eq" role="math" aria-label="beta i equals the square root of: beta C squared plus beta D squared plus beta DS i squared"><span><var>β<sub>i</sub></var> = <span class="root"><i>√</i><span><var>β</var><span class="ss"><sup>2</sup><sub>C</sub></span> + <var>β</var><span class="ss"><sup>2</sup><sub>D</sub></span> + <var>β</var><span class="ss"><sup>2</sup><sub>DS<var>i</var></sub></span></span></span></span></p>
+                                    <var>β</var><sub>C</sub>&nbsp;=&nbsp;0.3 (capacity of the support and rock mass) and <var>β</var><sub>DS<var>i</var></sub>&nbsp;=&nbsp;0.4 (damage state thresholds) are adopted from the literature. <var>β</var><sub>D</sub> (seismic demand) and <var>θ<sub>i</sub></var> are maximum likelihood estimates from multi-stripe analysis, with 20 ground motions at each of <span data-for="flat">five</span><span data-for="hill" hidden>six</span> hazard levels.</dd>
+                                <dt>Damage states</dt>
+                                <dd><var>M</var><sub>d</sub>/<var>M</var><sub>c</sub> is the ratio of bending moment demand to capacity in the lining. The ranges are those of Argyroudis and Pitilakis (2012); each includes its upper limit. A ratio of 1.0 or less means no damage (DS<sub>0</sub>). With a single model shown, the height of the tinted band under a curve is the probability of that damage state alone.</dd>
+                                <dt>EPGA</dt>
+                                <dd>Effective peak ground acceleration: the 5%-damped spectral acceleration at a period of 0.01&nbsp;s, in units of <var>g</var>, the acceleration due to gravity.</dd>
+                                <dt>MCE</dt>
+                                <dd>Maximum considered earthquake. The dashed line marks its EPGA in the paper, <span data-for="flat">0.648&nbsp;<var>g</var></span><span data-for="hill" hidden>0.59&nbsp;<var>g</var></span>.</dd>
+                                <dt>Models</dt>
+                                <dd data-for="flat"><var>Q</var>(0.01)-<var>D</var>(9) is a tunnel in rock mass of quality <var>Q</var>&nbsp;=&nbsp;0.01 (<var>Q</var>-system) with an equivalent diameter <var>D</var>&nbsp;=&nbsp;9&nbsp;m. The tunnels are horseshoe-shaped.</dd>
+                                <dd data-for="hill" hidden>Hill Top-<var>Q</var>(0.01) is the tunnel at the top of the hill in rock mass of quality <var>Q</var>&nbsp;=&nbsp;0.01 (<var>Q</var>-system), and Eq. Top-<var>Q</var>(0.01) its equivalent on flat terrain. The hill is 350&nbsp;m high and 1000&nbsp;m wide; every tunnel is horseshoe-shaped, with <var>D</var>&nbsp;=&nbsp;9&nbsp;m and a vertical overburden of 50&nbsp;m.</dd>
+                                <dt>Scope</dt>
+                                <dd>The curves are specific to the site (Seismic Zone V, Uttarakhand), tunnels and linings analysed. Other sites need their own analysis.</dd>
+                            </dl>
                             <p class="frag-source"></p>
                         </details>
                     </div>

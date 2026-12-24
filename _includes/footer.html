@@ -1,0 +1,56 @@
+<!-- ==============================================================
+     FOOTER, at the bottom of every page: contact details, profiles, pages, copyright.
+     "Get in Touch" on the home page and the address /#contact lead here.
+     ============================================================== -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="foot-grid">
+
+            <!-- ======== CONTACT DETAILS — Edit below ======== -->
+            <div class="foot-contact">
+                <h2>Contact</h2>
+                <p>Feel free to reach out for collaborations, academic inquiries, or opportunities.</p>
+                <address>
+                    <a href="mailto:srujanchalavadi6@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>srujanchalavadi6@gmail.com</a>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>S-206, Dept. of Earthquake Engg.<br>IIT Roorkee, India</span></p>
+                </address>
+            </div>
+
+            <!-- ======== PROFILES — Edit addresses below ======== -->
+            <nav aria-labelledby="footResearch">
+                <h2 id="footResearch">Research profiles</h2>
+                <ul>
+                    <li><a href="https://scholar.google.com/citations?hl=en&amp;user=x21rKZAAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
+                    <li><a href="https://orcid.org/0000-0002-6985-5651" target="_blank" rel="noopener"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.researchgate.net/profile/Chalavadi-Sai-Srujan-Kumar" target="_blank" rel="noopener"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>
+                    <li><a href="https://github.com/Srujan721" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="footSocial">
+                <h2 id="footSocial">Social media</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/srujanchalavadi/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://x.com/721Srujan" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i>Twitter / X</a></li>
+                    <li><a href="https://www.instagram.com/srujan_721/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i>Instagram</a></li>
+                    <!-- ADD NEW PROFILE:
+                    <li><a href="https://your-link.com" target="_blank" rel="noopener"><i class="fab fa-icon-name" aria-hidden="true"></i>Platform Name</a></li>
+                    -->
+                </ul>
+            </nav>
+
+            <!-- ======== PAGES — The tabs of the navbar (_data/tabs.yml) and the newest CV ======== -->
+            <nav class="foot-pages" aria-labelledby="footPages">
+                <h2 id="footPages">Pages</h2>
+                <ul>
+                    {%- for tab in site.data.tabs %}
+                    <li><a href="{{ tab.link }}">{{ tab.name }}</a></li>
+                    {%- endfor %}
+                    <li><a href="/cv/">Curriculum Vitae</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- The year updates by itself -->
+        <p class="foot-end">&copy; <span id="footerYear">{{ site.time | date: "%Y" }}</span> Dr. Sai Srujan Kumar Chalavadi. <span>All rights reserved.</span></p>
+    </div>
+</footer>

@@ -1,6 +1,7 @@
 {%- comment -%}
   The frame of every page: what stands in the head, the navbar, the footer, the photo viewer.
-  The content is in the page files (index.html, research.html, ...); the tabs are in _data/tabs.yml.
+  The content is in the page files (index.html, research.html, ...); the tabs are in _data/tabs.yml,
+  the contact details and the other parts of the footer in _includes/footer.html.
 {%- endcomment -%}
 {%- assign here = page.url -%}
 {%- if page.layout == "paper" -%}{%- assign here = "/research/" -%}{%- endif -%}
@@ -14,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {%- if page.url == "/" %}
     <!-- Addresses from before December 2026, when all pages were parts of this one (/#research, /#gallery, ...) -->
-    <script>(function(h,m){if(m[h]){document.documentElement.style.visibility='hidden';location.replace(m[h])}})(location.hash.slice(1),{research:'/research/',fragility:'/research/#fragility',memberships:'/research/#memberships',software:'/software/',experience:'/experience/',achievements:'/achievements/',honours:'/achievements/#honours',beyond:'/beyond/',typing:'/beyond/#typing',gallery:'/beyond/#gallery',contact:'/contact/'})</script>
+    <script>(function(h,m){if(m[h]){document.documentElement.style.visibility='hidden';location.replace(m[h])}})(location.hash.slice(1),{research:'/research/',fragility:'/research/#fragility',memberships:'/research/#memberships',software:'/software/',experience:'/experience/',achievements:'/achievements/',honours:'/achievements/#honours',beyond:'/beyond/',typing:'/beyond/#typing',gallery:'/beyond/#gallery'})</script>
     {%- elsif page.layout == "site" %}
     <script>document.documentElement.classList.add('pg-start')</script>
     {%- endif %}
@@ -84,12 +85,7 @@
 {{ content }}
 </main>
 
-<!-- FOOTER: the year updates by itself -->
-<footer class="footer">
-    <div class="container">
-        <p>&copy; <span id="footerYear">{{ site.time | date: "%Y" }}</span> Dr. Sai Srujan Kumar Chalavadi. All rights reserved.</p>
-    </div>
-</footer>
+{% include footer.html -%}
 
 <!-- ===== PHOTO VIEWER (opened from the Gallery; arrow keys, swipe, Esc) ===== -->
 <dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
