@@ -6,15 +6,11 @@ description: "DARTS, a Windows application for the seismic support design of roc
 ---
 <!-- ==============================================================
      SOFTWARE SECTION
-     Contains: DARTS (downloadable app + feedback form).
-     ┌──────────────────────────────────────────────────────────┐
-     │  ⚠  BEFORE PUBLISHING, REPLACE THE 3 PLACEHOLDERS BELOW:  │
-     │  1. Software name + description + feature list           │
-     │  2. Download link  → your GitHub Release asset URL       │
-     │     (search for: REPLACE-DOWNLOAD-URL)                   │
-     │  3. Feedback form  → your Formspree endpoint             │
-     │     (search for: YOUR_FORM_ID)                           │
-     └──────────────────────────────────────────────────────────┘
+     Contains: DARTS (download, feedback form, screenshots, design basis, verification,
+     limitations, citation). The facts are those of the README of the DARTS repository.
+     New version: the badge and the download button follow the GitHub release by themselves;
+     change the version in the feedback form and in "How to cite", and the screenshots
+     (images/darts_file.png and images/darts_design.png, then python tools/optimize_images.py).
      ============================================================== -->
 <section class="section section-alt page-first" id="software">
     <div class="container">
@@ -26,7 +22,7 @@ description: "DARTS, a Windows application for the seismic support design of roc
 
         <!-- ======== DARTS — downloadable application + feedback ======== -->
         <div class="subsection fade-in">
-        <h2 class="subsection-title"><i class="fas fa-cube"></i>DARTS — Downloadable Application</h2>
+        <h2 class="subsection-title"><i class="fas fa-cube"></i>DARTS</h2>
         <div class="darts-wrap">
 
             <!-- ===== LEFT: Software info + download ===== -->
@@ -48,13 +44,12 @@ description: "DARTS, a Windows application for the seismic support design of roc
                 </div>
 
                 <p class="darts-desc">
-                    DARTS v3.0 is a standalone Windows application for the seismic support design of rock
-                    tunnels, implementing the Indian Standards <strong>IS 13365 (Part 2): 2019</strong> for
-                    Q-system support pressures and <strong>IS 15026 (Part 1): 2022</strong> for support-element
-                    capacities. It computes seismic support pressures for user-defined rock-mass quality (Q)
-                    bins, allows the design of roof and wall support, and facilitates cross-checking the results
-                    against the JSCE (2016) tunnel support tables.
-                    <br><br><strong>Note:</strong> Only a limited version of the software is currently available for download. The full version, along with the updated user manual, will be uploaded shortly.
+                    DARTS is a standalone Windows application for the support design of rock tunnels under
+                    static and seismic conditions. It computes the support pressures of roof and walls to
+                    <strong>IS 13365 (Part 2): 2019</strong> and the capacities of the support elements to
+                    <strong>IS 15026 (Part 1): 2022</strong>, and compares the design with the standard support
+                    patterns of JSCE (2016) and the Q-system support chart of NGI (2025). It runs on the
+                    user's own computer without an internet connection.
                 </p>
 
                 <div class="darts-meta">
@@ -76,22 +71,23 @@ description: "DARTS, a Windows application for the seismic support design of roc
                     </p>
                 </div>
 
-                <!-- ======== DOWNLOAD — switches by itself; nothing here needs editing ========
-                     Until https://github.com/Srujan721/DARTS/releases has a release, the button reads
-                     "Request DARTS" and opens an e-mail. Once a release with the installer (.exe, .msi or
-                     .zip) attached is published, the script turns it into a direct download of that file,
-                     labelled with the release tag (e.g. v3.0). "User Manual" appears once the DARTS
-                     repository is public. It carries the version of DARTS that the manual describes; change
-                     the number here when a newer manual is added to the repository. -->
+                <!-- ======== DOWNLOAD: follows the newest GitHub release by itself ========
+                     The script links the button directly to the installer of the newest release and shows its
+                     version, size and date. Where GitHub does not answer, the button opens the release page.
+                     The manual carries the version of DARTS that it describes; change the number here when a
+                     newer manual is added to the repository. -->
                 <div class="darts-actions">
-                    <a href="mailto:srujanchalavadi6@gmail.com?subject=DARTS%20v3.0%20request&amp;body=Hello%20Dr.%20Chalavadi%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20copy%20of%20DARTS%20v3.0.%0D%0A%0D%0AName%3A%0D%0AAffiliation%3A%0D%0AIntended%20use%3A%0D%0A" class="btn btn-download" id="dartsDownload">
-                        <i class="fas fa-paper-plane"></i> <span>Request DARTS</span>
+                    <a href="https://github.com/Srujan721/DARTS/releases/latest" class="btn btn-download" id="dartsDownload">
+                        <i class="fas fa-download"></i> <span>Download DARTS</span>
                     </a>
-                    <a href="https://github.com/Srujan721/DARTS/tree/main/2_Releases/User_Manual" target="_blank" rel="noopener" class="btn btn-ghost" id="dartsManual" hidden>
+                    <a href="https://github.com/Srujan721/DARTS" target="_blank" rel="noopener" class="btn btn-ghost">
+                        <i class="fas fa-external-link-alt"></i> Source code
+                    </a>
+                    <a href="https://github.com/Srujan721/DARTS/tree/main/2_Releases/User_Manual" target="_blank" rel="noopener" class="btn btn-ghost">
                         <i class="fas fa-book"></i> User Manual (version 2.0)
                     </a>
                 </div>
-                <p class="darts-status" id="dartsStatus">The installer is not yet published on GitHub; a copy is available on request by email.</p>
+                <p class="darts-status" id="dartsStatus">Installer and release notes on GitHub</p>
 
                 <div class="darts-note">
                     <i class="fas fa-shield-halved"></i>
@@ -165,6 +161,57 @@ description: "DARTS, a Windows application for the seismic support design of roc
             </div>
 
         </div>
+        </div>
+
+        <!-- ======== DARTS: screenshots and technical information ======== -->
+        <div class="subsection darts-info">
+            <h2 class="paper-head">Interface</h2>
+            <div class="darts-shots">
+                <figure>
+                    <a href="/images/darts_design.png" target="_blank" rel="noopener">
+                        <img src="/assets/img/darts_design-1052.webp" srcset="/assets/img/darts_design-526.webp 526w, /assets/img/darts_design-789.webp 789w, /assets/img/darts_design-1052.webp 1052w, /assets/img/darts_design-1578.webp 1578w, /assets/img/darts_design-2104.webp 2104w" sizes="(max-width: 1100px) calc(100vw - 48px), 1052px" width="2880" height="1800" loading="lazy" decoding="async" alt="Design tab of DARTS: roof support of the worked example with the factors of safety of roof and walls and a 3D view of the support">
+                    </a>
+                    <figcaption>Design tab: roof support of the worked example in Appendix A of the user manual.</figcaption>
+                </figure>
+                <figure>
+                    <a href="/images/darts_file.png" target="_blank" rel="noopener">
+                        <img src="/assets/img/darts_file-1052.webp" srcset="/assets/img/darts_file-526.webp 526w, /assets/img/darts_file-789.webp 789w, /assets/img/darts_file-1052.webp 1052w, /assets/img/darts_file-1578.webp 1578w, /assets/img/darts_file-2104.webp 2104w" sizes="(max-width: 1100px) calc(100vw - 48px), 1052px" width="2880" height="1528" loading="lazy" decoding="async" alt="File tab of DARTS: section of the worked example with a summary of the results">
+                    </a>
+                    <figcaption>File tab: section of the worked example, drawn to scale, and summary of the results.</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="paper-head">Design basis</h2>
+            <table class="darts-table">
+                <thead><tr><th scope="col">Part of the design</th><th scope="col">Content</th><th scope="col">Basis</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Rock mass quality and ground condition</th><td><em>Q</em> from RQD, <em>J</em><sub>n</sub>, <em>J</em><sub>r</sub>, <em>J</em><sub>a</sub>, <em>J</em><sub>w</sub> and SRF; depth criterion; rock mass number <em>N</em></td><td>IS 13365 (Part 2): 2019</td></tr>
+                    <tr><th scope="row">Support pressure</th><td>Short-term, ultimate and seismic support pressure of roof and walls</td><td>IS 13365 (Part 2): 2019</td></tr>
+                    <tr><th scope="row">Support capacity</th><td>Plain and steel fibre reinforced shotcrete, rock bolts (reinforced rock arch), steel ribs, grouted arch</td><td>IS 15026 (Part 1): 2022; rib sections of IS 808:2021</td></tr>
+                    <tr><th scope="row">Factor of safety</th><td>Roof and walls, against the seismic support pressure</td><td>IS 15026 (Part 1): 2022</td></tr>
+                    <tr><th scope="row">Standard support patterns</th><td>Ground class and support pattern, for comparison</td><td>JSCE (2016)</td></tr>
+                    <tr><th scope="row">Q-system support chart</th><td>Support category, sprayed concrete, bolt spacing and length, for comparison</td><td>NGI (2025)</td></tr>
+                </tbody>
+            </table>
+            <p class="paper-text">Every equation is listed with its clause in the <a href="https://github.com/Srujan721/DARTS/blob/main/docs/EQUATIONS.md" target="_blank" rel="noopener">list of equations</a>. The reports of the designs can be saved as PDF, and a design can be saved as a case file and opened again.</p>
+
+            <h2 class="paper-head">Verification</h2>
+            <p class="paper-text">The results are checked against an independent transcription of the equations of the two standards: 162 quantities in three test cases agree within a relative tolerance of 10<sup>&minus;9</sup>, and the worked example agrees with the hand calculation. The digitized Q-system chart is checked against the printed chart. The scripts and their results are in the <a href="https://github.com/Srujan721/DARTS/tree/main/4_Verification" target="_blank" rel="noopener">verification folder</a>.</p>
+
+            <h2 class="paper-head">Limitations</h2>
+            <ul class="darts-limits">
+                <li>The results rest on empirical correlations and code provisions. They serve preliminary engineering and academic guidance, and must be checked and approved by a qualified geotechnical or tunnel engineer before use in design or construction.</li>
+                <li>No capacity is computed for rib reinforced shotcrete (RRS); its class is only read from the NGI chart.</li>
+                <li>Questions on the reading of the standards that are still open are given in the <a href="https://github.com/Srujan721/DARTS/blob/main/docs/OPEN_ITEMS.md" target="_blank" rel="noopener">list of open items</a>.</li>
+                <li>The user manual describes version 2.0. The equations and the worked example still apply; the interface has changed.</li>
+            </ul>
+
+            <h2 class="paper-head">How to cite</h2>
+            <div class="paper-cite">
+                <p id="citeDarts">Chalavadi, S. (2026). <em>DARTS: Design and Analysis of Rock Tunnels under Seismic conditions</em>, Version 3.0. Department of Earthquake Engineering, Indian Institute of Technology Roorkee. Developed in the research project "Seismic Vulnerability of Tunnels in Himalayas", funded by the Ministry of Road Transport and Highways, Government of India. https://github.com/Srujan721/DARTS</p>
+                <button type="button" class="paper-copy" data-copy="#citeDarts">Copy reference</button>
+            </div>
+            <p class="paper-text"><a href="https://github.com/Srujan721/DARTS/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a> &middot; <a href="https://github.com/Srujan721/DARTS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changes in each version</a> &middot; <a href="https://github.com/Srujan721/DARTS/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party material</a></p>
         </div>
 
     </div>

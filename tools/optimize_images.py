@@ -28,6 +28,9 @@ IMAGES = {
     'chaitanya': ('chaitanya.jpg',  58, 'graphic'),
     'stbem':     ('stbem.png',      58, 'graphic'),
 }
+# screenshots of DARTS on the Software page: up to 1052 CSS px wide
+SHOTS = ('darts_design', 'darts_file')
+SHOT_WIDTHS = (526, 789, 1052, 1578, 2104)
 SCALES = (1, 1.25, 1.5, 1.75, 2, 2.5, 3)
 
 
@@ -57,6 +60,10 @@ def save_fallback(im, path, kind):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    for name in SHOTS:
+        im = Image.open(os.path.join(SRC, name + '.png')).convert('RGB')
+        for w in SHOT_WIDTHS:
+            resized(im, w).save(os.path.join(OUT, f'{name}-{w}.webp'), 'WEBP', quality=88, method=6)
     for name, (src, css_w, kind) in IMAGES.items():
         im = Image.open(os.path.join(SRC, src))
         im.load()

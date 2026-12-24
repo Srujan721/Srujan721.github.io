@@ -2080,8 +2080,8 @@
     // ===== DARTS download: becomes a direct download once a GitHub release exists =====
     // Asks GitHub's public API (only when the Software section comes near the screen, once per
     // visit) for the newest release of Srujan721/DARTS. With an installer (.exe, .msi or .zip)
-    // attached, the button downloads it and shows the release tag; otherwise it stays
-    // "Request DARTS" (e-mail). "User Manual" appears once the repository has a README.
+    // attached, the button downloads it and shows the release tag; otherwise it opens the
+    // release page on GitHub.
     part('#dartsDownload', (dl) => {
         const section = document.getElementById('software');
         if (!section || !window.fetch) return;
@@ -2089,8 +2089,6 @@
         const KEY = 'darts-release';
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const apply = (info) => {
-            const manual = document.getElementById('dartsManual');
-            if (manual && info.readme) manual.hidden = false;
             if (!info.asset) return;
             const version = String(info.tag || '').replace(/^v/i, '');
             dl.href = info.asset;
@@ -2115,8 +2113,8 @@
                 .catch(() => ({ status: 0, data: null }));
             // the release list and the file list answer with an empty list (not "404 not found")
             // when there is nothing yet, so no error appears in the visitor's browser console
-            Promise.all([get(API + '/releases?per_page=5'), get(API + '/contents/')]).then(([rel, files]) => {
-                const info = { readme: Array.isArray(files.data) && files.data.some((f) => /^readme(\.|$)/i.test(f.name || '')) };
+            get(API + '/releases?per_page=5').then((rel) => {
+                const info = {};
                 const r = Array.isArray(rel.data) ? rel.data.find((x) => x && !x.draft) : null;
                 if (r) {
                     const asset = (r.assets || []).find((a) => /\.(exe|msi|zip)$/i.test(a.name || ''));
