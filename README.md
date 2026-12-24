@@ -12,17 +12,17 @@ The personal website of Srujan Chalavadi. GitHub Pages builds it from this repos
 | Experience, leadership | `experience.html` |
 | Achievements | `achievements.html` |
 | Activities, typing, photo and video section | `beyond.html` |
-| Contact | `contact.html` |
+| Contact details, profile links and copyright line at the bottom of every page | `_includes/footer.html` |
 | The page of one paper | the lines at the top of `papers/<name>/index.html` |
-| Tabs of the navbar | `_data/tabs.yml` |
-| Head, navbar and footer of every page | `_layouts/site.html` |
+| Tabs of the navbar, and the page links in the footer | `_data/tabs.yml` |
+| Head and navbar of every page | `_layouts/site.html` |
 | Colours, fonts, spacing | `_includes/site.css` |
 | Scripts, and the numbers behind the fragility curves | `assets/site.js` |
 | Picture shown when a link is shared | `images/preview.jpg` (1200 × 630) |
 | Photo and logos | the originals in `images/`; then run `python tools/optimize_images.py`, which makes the copies in `assets/img/` |
 | Rent Diary (web app) | `rent-diary/` |
 
-Comments in the page files show how to add an entry: they are marked "ADD NEW …" in `research.html`, `experience.html`, `beyond.html` and `contact.html`, and `achievements.html` explains its templates at the top. Lines between `---` at the top of a file give the page its address, browser title and the description shown by Google.
+Comments in the page files show how to add an entry: they are marked "ADD NEW …" in `research.html`, `experience.html`, `beyond.html` and `_includes/footer.html`, and `achievements.html` explains its templates at the top. Lines between `---` at the top of a file give the page its address, browser title and the description shown by Google.
 
 - **Addresses inside the site start with a slash:** `/assets/img/photo.webp`, `/research/`, `/research/#fragility`.
 - **CV:** add the new file to `cv/` as `CV_YYYY-MM-DD.pdf`. The "Download CV" button and the fixed link `/cv/` use the file with the newest date in its name.
@@ -39,7 +39,7 @@ Comments in the page files show how to add an entry: they are marked "ADD NEW �
 
 ## Addresses from before December 2026
 
-Until then all pages were parts of one page (`/#research`, `/#gallery`). Those links still work: the first page sends them on (`_layouts/site.html`).
+Until then all pages were parts of one page (`/#research`, `/#gallery`). Those links still work: the first page sends them on (`_layouts/site.html`). The Contact page (`/contact/`), replaced by the footer in the same month, leads to the footer of the first page (`contact.html`).
 
 ## A domain of your own
 

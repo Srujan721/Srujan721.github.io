@@ -22,8 +22,8 @@
     };
 
     // ===== Fragility curves (Research) =====
-    // Each model: [theta, beta] for minor, moderate, extensive and collapse damage. theta is the median EPGA
-    // in g, beta the total dispersion. The numbers come from the workbooks behind the two RMRE papers and
+    // Each model: [theta, beta] for minor, moderate, extensive and collapse damage (DS1 to DS4). theta is the median
+    // EPGA in g, beta the total dispersion. The numbers come from the workbooks behind the two RMRE papers and
     // reproduce Table 8 and Fig. 14 of the first, and Table 6 and Figs. 11 and 12 of the second.
     // Links to the block: /research/#fragility opens it on flat ground, /research/#fragility-hill on the hill.
     // It stands in a fold-out that is closed until clicked; those links open it.
@@ -57,12 +57,18 @@
             flat: { mce: 0.648, max: 1.6, source: 'Fig. 14 and Table 8', paper: 'Publication 1', link: 'https://link.springer.com/article/10.1007/s00603-026-05375-5' },
             hill: { mce: 0.59, max: 1.2, source: 'Figs. 11 and 12 and Table 6', paper: 'Publication 2', link: 'https://link.springer.com/article/10.1007/s00603-026-05416-z' }
         };
-        const STATES = [['Minor', '> 1.0', '#64748B'], ['Moderate', '> 1.5', '#D97706'], ['Extensive', '> 2.5', '#2563EB'], ['Collapse', '> 3.5', '#B91C1C']];
+        const STATES = [   // name, range of Md/Mc, colour (as in the papers) and marker, so that colour is not the only cue
+            ['Minor', '1.0–1.5', '#64748B', 'M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z'],
+            ['Moderate', '1.5–2.5', '#D97706', 'M-4.6-4.6H4.6V4.6H-4.6z'],
+            ['Extensive', '2.5–3.5', '#2563EB', 'M0-6L5.8 4.4H-5.8z'],
+            ['Collapse', '> 3.5', '#B91C1C', 'M0-6.4L6.4 0L0 6.4L-6.4 0z']
+        ];
 
         const $ = (s) => el.querySelector(s), all = (s) => Array.from(el.querySelectorAll(s));
         const box = $('.frag'), plot = $('.frag-plot'), svg = $('.frag-plot svg'), range = $('.frag-range'), sketch = $('.frag-sketch');
         const toMce = $('.frag-now button'), compare = $('#fragCompare'), list = $('.frag-list');
-        const EDGE = { l: 56, r: 12, t: 24, b: 58 };   // room around the plot for the axis labels, in px
+        const EDGE = { l: 58, r: 14, t: 26, b: 62 };   // room around the frame for the ticks and labels, in px
+        const FRAME = '#334155', GRID = '#E2E8F0';
         const now = { land: 'flat', q: '0.01', d: '9', pos: 'Top', x: SET.flat.mce };
         let w = 0, h = 0, marks = null;
 
@@ -76,7 +82,10 @@
         const percent = (p) => (p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : Math.round(p * 100) + '%');
         const main = () => (now.land === 'flat' ? FLAT[now.q + '|' + now.d] : HILL[now.q + '|' + now.pos]);
         const other = () => (now.land === 'hill' && compare.checked ? EQUIVALENT[now.q + '|' + now.pos] : null);
-        const nameOf = (kind) => (now.land === 'flat' ? 'Q(' + now.q + ')-D(' + now.d + ')' : kind + ' ' + now.pos + '-Q(' + now.q + ')');
+        const atMce = () => Math.abs(now.x - SET[now.land].mce) < 0.0005;
+        const epga = () => (atMce() ? String(SET[now.land].mce) : now.x.toFixed(2));
+        // The names of the models, as in the papers. In these texts *x* is a quantity (italic) and _{x} a subscript.
+        const nameOf = (kind) => (now.land === 'flat' ? '*Q*(' + now.q + ')-*D*(' + now.d + ')' : kind + ' ' + now.pos + '-*Q*(' + now.q + ')');
         const px = (x) => EDGE.l + (w - EDGE.l - EDGE.r) * x / SET[now.land].max;
         const py = (p) => h - EDGE.b - (h - EDGE.b - EDGE.t) * p;
         const put = (parent, tag, attrs, text) => {
@@ -92,25 +101,54 @@
             if (text) n.textContent = text;
             return n;
         };
+        const rich = (to, text) => {   // a text with symbols, in HTML
+            text.split(/(\*[^*]+\*|_\{[^}]+\})/).forEach((t) => {
+                if (t[0] === '*') to.append(tag('var', '', t.slice(1, -1)));
+                else if (t[0] === '_') to.append(rich(tag('sub'), t.slice(2, -1)));
+                else if (t) to.append(t);
+            });
+            return to;
+        };
+        const label = (attrs, text) => {   // the same on the plot (no subscripts there)
+            const n = put(svg, 'text', attrs);
+            text.split('*').forEach((t, i) => { if (t) put(n, 'tspan', i % 2 ? { class: 'sym' } : {}, t); });
+            return n;
+        };
+        const glyph = (i) => {   // line and marker of a damage state, as on the plot
+            const g = put(document.createDocumentFragment(), 'svg', { class: 'frag-glyph', viewBox: '0 0 30 14', 'aria-hidden': 'true' });
+            put(g, 'path', { d: 'M1.5 7H28.5', stroke: STATES[i][2], 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+            put(g, 'path', { d: STATES[i][3], transform: 'translate(15 7)', fill: STATES[i][2] });
+            return g;
+        };
 
-        // the rows beside the plot: colour, damage state, probability, bar
+        // the legend above the plot
+        const legend = $('.frag-legend');
+        STATES.forEach((s, i) => {
+            const li = tag('li');
+            li.append(glyph(i), rich(tag('span'), 'DS_{' + (i + 1) + '} ' + s[0]));
+            legend.append(li);
+        });
+
+        // the rows beside the plot: damage state, probability, bar
         const head = tag('li', 'frag-head');
-        head.append(tag('span'), tag('span'), tag('span', '', 'Hill'), tag('span', '', 'Flat'));
-        Array.from(head.children).slice(2).forEach((n) => { n.style.textAlign = 'right'; });
+        head.append(rich(tag('span'), '*P*(DS ≥ DS_{*i*} | EPGA)'), tag('span', '', 'Hill'), tag('span', '', 'Flat'));
         list.append(head);
         const rows = STATES.map((s, i) => {
-            const li = tag('li'), key = tag('i'), value = tag('b'), flat = tag('em'), bar = tag('span', 'frag-bar'), fill = tag('span'), tick = tag('u');
-            key.style.background = fill.style.background = s[2];
+            const li = tag('li'), value = tag('b'), flat = tag('em'), bar = tag('span', 'frag-bar'), fill = tag('span'), tick = tag('u');
+            fill.style.background = s[2];
             bar.append(fill, tick);
-            li.append(key, tag('span', '', s[0] + (i < 3 ? ' or worse' : '')), value, flat, bar);
+            li.append(glyph(i), tag('span', '', s[0] + (i < 3 ? ' or worse' : '')), value, flat, bar);
             list.append(li);
             return { value, flat, fill, tick };
         });
 
         const move = () => {   // everything that follows the slider
-            const S = SET[now.land], A = main(), B = other(), x = now.x, atMce = Math.abs(x - S.mce) < 0.0005;
-            $('.frag-now span').textContent = 'EPGA = ' + x.toFixed(2) + ' g' + (atMce ? ' (MCE)' : '');
-            toMce.hidden = atMce;
+            const A = main(), B = other(), x = now.x;
+            const reading = $('.frag-now span');
+            reading.textContent = '';
+            rich(reading, 'EPGA = ' + epga() + ' *g*' + (atMce() ? ' (MCE)' : ''));
+            toMce.hidden = atMce();
+            const place = (mark, p) => mark.setAttribute('transform', 'translate(' + px(x).toFixed(1) + ' ' + py(p).toFixed(1) + ')');
             const said = rows.map((r, i) => {
                 const p = A[i] ? prob(x, A[i]) : 0;
                 r.value.textContent = percent(p);
@@ -121,59 +159,72 @@
                     r.tick.hidden = !B[i];
                     if (B[i]) r.tick.style.left = (prob(x, B[i]) * 100).toFixed(1) + '%';
                 }
-                if (marks) { marks.dots[i].setAttribute('cx', px(x)); marks.dots[i].setAttribute('cy', py(p)); }
+                if (marks) {
+                    place(marks.on[i], p);
+                    if (marks.off[i]) place(marks.off[i], prob(x, B[i]));
+                    if (marks.read[i]) {
+                        marks.read[i][0].setAttribute('d', 'M' + px(x).toFixed(1) + ' ' + py(p).toFixed(1) + 'H' + px(0));
+                        marks.read[i][1].setAttribute('d', 'M' + (px(0) + 1) + ' ' + py(p).toFixed(1) + 'l9-5v10z');
+                    }
+                }
                 return STATES[i][0] + ' ' + percent(p);
             });
-            range.setAttribute('aria-valuetext', x.toFixed(2) + ' g: ' + said.join(', '));
-            if (marks) { marks.line.setAttribute('x1', px(x)); marks.line.setAttribute('x2', px(x)); }
+            range.setAttribute('aria-valuetext', epga() + ' g: ' + said.join(', '));
+            if (marks) {
+                marks.line.setAttribute('x1', px(x)); marks.line.setAttribute('x2', px(x));
+                marks.line.setAttribute('visibility', atMce() ? 'hidden' : 'visible');   // the dashed line stands there
+            }
         };
-        const curve = (s, dashed, colour) => {
-            const end = SET[now.land].max;
-            let d = '';
-            for (let k = 0; k <= 200; k++) { const x = end * k / 200; d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(prob(x, s)).toFixed(1); }
-            put(svg, 'path', { d, fill: 'none', stroke: colour, 'stroke-width': dashed ? 1.75 : 2.5, 'stroke-linejoin': 'round', 'stroke-dasharray': dashed ? '6 5' : 'none' });
+        const trace = (s) => {   // the points of a curve
+            const points = [];
+            for (let k = 0; k <= 200; k++) { const x = SET[now.land].max * k / 200; points.push(px(x).toFixed(1) + ' ' + py(prob(x, s)).toFixed(1)); }
+            return points;
         };
-        const draw = () => {
+        const curve = (s, dashed, colour) => put(svg, 'path', { d: 'M' + trace(s).join('L'), fill: 'none', stroke: colour,
+            'stroke-width': dashed ? 1.75 : 2.5, 'stroke-linejoin': 'round', 'stroke-dasharray': dashed ? '6 5' : 'none' });
+        const draw = () => {   // the plot as in the papers: a closed frame, ticks on the outside, a dashed line at MCE
             w = plot.clientWidth; h = plot.clientHeight;
             if (!w || !h) return;   // the Research page is not on the screen
-            const S = SET[now.land], A = main(), B = other(), mid = (py(0) + py(1)) / 2;
+            const S = SET[now.land], A = main(), B = other();
+            const left = px(0), right = px(S.max), top = py(1), foot = py(0), frame = { x: left, y: top, width: right - left, height: foot - top };
+            const rule = (x1, y1, x2, y2, stroke, width, dash) => put(svg, 'line', { x1, y1, x2, y2, stroke, 'stroke-width': width, 'stroke-dasharray': dash || 'none' });
             svg.textContent = '';
-            for (let p = 0; p <= 100; p += 20) {
-                put(svg, 'line', { x1: EDGE.l, x2: w - EDGE.r, y1: py(p / 100), y2: py(p / 100), stroke: p ? '#E2E8F0' : '#94A3B8', 'stroke-width': p ? 1 : 2 });
-                put(svg, 'text', { x: EDGE.l - 8, y: py(p / 100) + 4, 'text-anchor': 'end' }, String(p));
+            put(svg, 'rect', Object.assign({ fill: '#fff' }, frame));
+            for (let k = 0; k <= 10; k++) {   // probability: a number every 20%, a short tick between
+                const y = py(k / 10), long = k % 2 === 0;
+                if (long && k % 10) rule(left, y, right, y, GRID, 1);
+                rule(left - (long ? 7 : 4), y, left, y, FRAME, 1.25);
+                if (long) label({ x: left - 11, y: y + 4, 'text-anchor': 'end' }, String(k * 10));
             }
-            for (let k = 0; k <= Math.round(S.max * 5); k++) {
-                const x = k / 5;
-                put(svg, 'line', { x1: px(x), x2: px(x), y1: py(0), y2: py(0) + 6, stroke: '#94A3B8' });
-                put(svg, 'text', { x: px(x), y: py(0) + 30, 'text-anchor': 'middle' }, k ? x.toFixed(1) : '0');
+            const last = Math.round(S.max * 10), few = px(0.2) - left < 26;   // few: numbers at every second long tick (narrow phones)
+            for (let k = 0; k <= last; k++) {   // EPGA: a number every 0.2 g, a short tick between
+                const x = px(k / 10), long = k % 2 === 0;
+                if (long && k % last) rule(x, top, x, foot, GRID, 1);
+                rule(x, foot, x, foot + (long ? 7 : 4), FRAME, 1.25);
+                if (long && !(few && k % 4)) label({ x, y: foot + 30, 'text-anchor': 'middle' }, (k / 10).toFixed(1));
             }
-            put(svg, 'text', { x: (EDGE.l + w - EDGE.r) / 2, y: h - 6, 'text-anchor': 'middle' }, 'EPGA (g)');
-            put(svg, 'text', { x: 0, y: 0, 'text-anchor': 'middle', transform: 'translate(13 ' + mid + ') rotate(-90)' }, 'Probability of damage (%)');
-            put(svg, 'line', { x1: px(S.mce), x2: px(S.mce), y1: py(1), y2: py(0), stroke: '#94A3B8', 'stroke-dasharray': '6 5' });
-            put(svg, 'text', { x: px(S.mce), y: EDGE.t - 9, 'text-anchor': 'middle' }, 'MCE');
+            label({ class: 'frag-axis', x: (left + right) / 2, y: h - 7, 'text-anchor': 'middle' }, (w > 480 ? 'Effective peak ground acceleration, ' : '') + 'EPGA (*g*)');
+            label({ class: 'frag-axis', x: 0, y: 0, 'text-anchor': 'middle', transform: 'translate(13 ' + (top + foot) / 2 + ') rotate(-90)' }, 'Probability of seismic damage (%)');
+            if (!B) A.forEach((s, i) => {   // the band under a curve, down to the next: the probability of that state alone
+                const under = A[i + 1] ? trace(A[i + 1]).reverse() : [right + ' ' + foot, left + ' ' + foot];
+                put(svg, 'path', { d: 'M' + trace(s).concat(under).join('L') + 'Z', fill: STATES[i][2], 'fill-opacity': 0.09 });
+            });
+            rule(px(S.mce), top, px(S.mce), foot, '#64748B', 1.5, '6 4');
+            label({ x: px(S.mce), y: top - 9, 'text-anchor': 'middle' }, 'MCE (' + S.mce + ' *g*)');
+            put(svg, 'rect', Object.assign({ fill: 'none', stroke: FRAME, 'stroke-width': 1.25 }, frame));
             if (B) B.forEach((s, i) => { if (s) curve(s, true, STATES[i][2]); });
             A.forEach((s, i) => { if (s) curve(s, false, STATES[i][2]); });
-            const line = put(svg, 'line', { y1: py(1), y2: py(0), stroke: '#0D1620', 'stroke-width': 1 });
-            // names beside the curves: all four where there is room for them, clear of the MCE line, otherwise
-            // none (the rows beside the plot name them in any case)
-            const names = [];
-            if (!B) A.forEach((s, i) => {
-                const t = put(svg, 'text', { class: 'frag-name' }, STATES[i][0]), need = t.getComputedTextLength() + 18;
-                const z = [0.55, 0.75, 0.35, 0.95, 0.15, -0.05, -0.25, -0.45, -0.65].map((v) => v - i * 0.3).find((v) => {
-                    const from = px(s[0] * Math.exp(v * s[1])), to = A[i + 1] ? px(A[i + 1][0] * Math.exp(v * A[i + 1][1])) : w - EDGE.r;
-                    return to - from > need && (px(S.mce) < from + 4 || px(S.mce) > from + need);
-                });
-                names.push(t);
-                if (z === undefined) { t.remove(); names.push(null); return; }
-                t.setAttribute('x', px(s[0] * Math.exp(z * s[1])) + 10);
-                t.setAttribute('y', py(phi(z)) + 5);
-            });
-            if (names.indexOf(null) >= 0) names.forEach((t) => { if (t) t.remove(); });
-            marks = { line, dots: STATES.map((s) => put(svg, 'circle', { r: 5, fill: s[2], stroke: '#fff', 'stroke-width': 2 })) };
-            const from = 0.05 / S.max, width = w - EDGE.l - EDGE.r;   // the slider's knob rides on the axis
-            range.style.left = EDGE.l + width * from - 12 + 'px';
+            marks = {
+                line: rule(0, top, 0, foot, '#0D1620', 1),
+                read: STATES.map((s) => (B ? null : [   // from the curve to the probability axis
+                    put(svg, 'path', { stroke: s[2], 'stroke-width': 1, 'stroke-dasharray': '1.5 4' }), put(svg, 'path', { fill: s[2] })])),
+                off: STATES.map((s, i) => (B && B[i] ? put(svg, 'path', { class: 'frag-mark', d: s[3], fill: '#fff', stroke: s[2] }) : null)),
+                on: STATES.map((s) => put(svg, 'path', { class: 'frag-mark on', d: s[3], fill: s[2] }))
+            };
+            const from = 0.05 / S.max, width = right - left;   // the slider's knob rides on the axis
+            range.style.left = left + width * from - 12 + 'px';
             range.style.width = width * (1 - from) + 24 + 'px';
-            range.style.top = py(0) - 22 + 'px';
+            range.style.top = foot - 22 + 'px';
             move();
         };
         const tunnel = (x, y, size, on) => put(sketch, 'path', {   // a horseshoe section with its crown at y
@@ -197,12 +248,13 @@
         const fillTable = () => {
             Array.from(table.tBodies).forEach((b) => b.remove());
             const S = SET[now.land], part = (title, states) => {
-                const body = table.createTBody(), first = body.insertRow(), th = tag('th', '', title);
+                const body = table.createTBody(), first = body.insertRow(), th = rich(tag('th'), title);
                 th.colSpan = 5; th.scope = 'rowgroup';
                 first.append(th);
                 STATES.forEach((s, i) => {
                     const v = states[i], row = body.insertRow();
-                    [s[0], s[1], v ? v[0].toFixed(3) : '–', v ? v[1].toFixed(3) : '–', v ? (prob(S.mce, v) * 100).toFixed(1) + '%' : '–'].forEach((t) => { row.insertCell().textContent = t; });
+                    rich(row.insertCell(), 'DS_{' + (i + 1) + '} ' + s[0]);
+                    [s[1], v ? v[0].toFixed(3) : '–', v ? v[1].toFixed(3) : '–', v ? (prob(S.mce, v) * 100).toFixed(1) + '%' : '–'].forEach((t) => { row.insertCell().textContent = t; });
                 });
             };
             part(nameOf('Hill'), main());
@@ -210,31 +262,34 @@
             const source = $('.frag-source'), a = tag('a', '', S.paper);
             a.href = S.link; a.target = '_blank'; a.rel = 'noopener';
             source.textContent = 'Source: ';
-            source.append(a, ', ' + S.source + (now.land === 'hill' ? '. No collapse occurred in the Eq. Bot-Q(0.01) model.' : '.'));
+            source.append(a, ', ' + S.source + '.');
+            if (now.land === 'hill') rich(source, ' No collapse occurred in the Eq. Bot-*Q*(0.01) model.');
         };
         const show = () => {   // after any choice
             const S = SET[now.land];
             all('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(now[b.dataset.set] === b.dataset.to)));
             all('[data-for]').forEach((n) => { n.hidden = n.dataset.for !== now.land; });
-            const on = !!other();
+            const on = !!other(), models = $('.frag-models');
             box.classList.toggle('cmp', on);
-            head.hidden = $('.frag-key').hidden = !on;
+            models.textContent = '';
+            (on ? [nameOf('Hill'), nameOf('Eq.') + ', equivalent flat terrain'] : [nameOf('Hill')]).forEach((name) => models.append(rich(tag('span'), name)));
             now.x = Math.min(S.max, now.x);
             range.max = S.max;
             range.value = now.x;
             drawSketch();
             fillTable();
+            marks = null;   // those of the last choice
             move();
             draw();
         };
         const pick = (key, to) => {
-            if (key === 'land' && to !== now.land && Math.abs(now.x - SET[now.land].mce) < 0.0005) now.x = SET[to].mce;   // stay at MCE
+            if (key === 'land' && to !== now.land && atMce()) now.x = SET[to].mce;   // stay at MCE
             now[key] = to;
             show();
         };
-        const setX = (x) => {
+        const setX = (x) => {   // in steps of 0.01 g, so that the probabilities belong to the EPGA shown
             const S = SET[now.land];
-            now.x = Math.min(S.max, Math.max(0.05, x));
+            now.x = Math.min(S.max, Math.max(0.05, Math.round(x * 100) / 100));
             if (Math.abs(now.x - S.mce) < 0.004) now.x = S.mce;   // settles on MCE
             range.value = now.x;
             move();
@@ -247,10 +302,7 @@
             const step = { ArrowLeft: -0.01, ArrowDown: -0.01, ArrowRight: 0.01, ArrowUp: 0.01, PageDown: -0.1, PageUp: 0.1 }[e.key];
             if (!step) return;
             e.preventDefault();
-            const S = SET[now.land], x = Math.round((now.x + step) * 100) / 100;
-            now.x = Math.min(S.max, Math.max(0.05, x));
-            range.value = now.x;
-            move();
+            setX(now.x + step);
         });
         // dragging on the plot moves the slider too (up and down still scrolls the page on a phone)
         const drag = (e) => setX((e.clientX - svg.getBoundingClientRect().left - EDGE.l) / (w - EDGE.l - EDGE.r) * SET[now.land].max);
@@ -324,7 +376,7 @@
     function setActive(id) {
         const sec = id && document.getElementById(id);
         const tab = (sec && sec.getAttribute('data-tab')) || id;   // the page of a paper keeps the Research tab lit
-        if (!tab || tab === activeId) return;
+        if (tab === activeId || !navItems.some((a) => a.dataset.id === tab)) return;   // the footer has no tab: the lit one stays
         activeId = tab;
         navItems.forEach((a) => {
             const on = a.dataset.id === tab;
@@ -551,7 +603,7 @@
     const revealEls = [];
     const revealBlocks = '.fade-in, .reveal, .reveal-left, .reveal-right, .stagger';
     const cascadeGroups = '.interests-grid, .edu-grid, .membership-grid, .leadership-grid, .honours-grid, .ach-archive, ' +
-        '.contact-grid, .social-links, .pub-list, .exp-timeline, .projects-grid, .activity-grid';
+        '.pub-list, .exp-timeline, .projects-grid, .activity-grid';
     // Used by the section transitions: while holdReveals is true, blocks that pass through the
     // screen keep their entrance for later; releaseReveals() then shows the blocks now in view, and
     // rewindReveals(section) returns a section's blocks to their starting state to play them again.
