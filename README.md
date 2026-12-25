@@ -14,7 +14,7 @@ The personal website of Srujan Chalavadi. GitHub Pages builds it from this repos
 | Activities, typing, photo and video section | `beyond.html` |
 | Contact details, profile links and copyright line at the bottom of every page | `_includes/footer.html` |
 | The page of one paper | the lines at the top of `papers/<name>/index.html` |
-| Tabs of the navbar, and the page links in the footer | `_data/tabs.yml` |
+| Tabs of the navbar | `_data/tabs.yml` |
 | Head and navbar of every page | `_layouts/site.html` |
 | Colours, fonts, spacing | `_includes/site.css` |
 | Scripts, and the numbers behind the fragility curves | `assets/site.js` |
