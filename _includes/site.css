@@ -198,6 +198,7 @@ sup{top:-.5em}
    ========================================================== */
 .bio-text{font-size:1.02rem;line-height:1.9;color:var(--text);max-width:900px;margin-bottom:24px}
 .subsection{margin-bottom:56px}
+.fold-row{margin-bottom:14px}   /* fold-outs that follow one another stand close together */
 .subsection:last-child{margin-bottom:0}
 .subsection-title{font-size:1.25rem;font-weight:700;margin-bottom:24px;color:var(--primary);display:flex;align-items:center;gap:10px}
 .subsection-title i{color:var(--accent);font-size:1rem}
@@ -267,7 +268,7 @@ sup{top:-.5em}
 .projects-grid .project-card{margin-bottom:0;display:flex;flex-direction:column}
 .projects-grid .project-card>p{flex-grow:1}
 .projects-grid .project-card.featured{grid-column:1 / -1}
-/* Fold-out cards (Fragility Curves, Research Projects, Professional Memberships), closed until clicked */
+/* Fold-out cards (Fragility Curves, Research Projects, Professional Memberships, Leadership & Service), closed until clicked */
 .fold{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .3s,box-shadow .3s}
 .section-alt .fold{background:var(--bg)}
 .fold:hover{border-color:#CBD5E1}
@@ -281,7 +282,7 @@ sup{top:-.5em}
 .fold[open] .fold-preview{opacity:0}
 .fold-chev{flex-shrink:0;margin-left:auto;color:var(--text-light);font-size:0.78rem;transition:transform .3s}
 .fold[open] .fold-chev{transform:rotate(180deg)}
-.fold .project-card{background:var(--bg)}
+.fold .project-card,.fold .ldr-card{background:var(--bg)}
 .fold-body{margin:0 22px;padding:16px 0 20px;border-top:1px solid var(--border)}
 .membership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
 .mem-item{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:0.88rem;transition:var(--transition)}
@@ -331,21 +332,20 @@ a.pub-inline-cite:hover,a.pub-inline-cite:focus-visible{background:#4338CA;color
    ========================================================== */
 .exp-timeline{position:relative;padding-left:32px}
 .exp-timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--border)}
-.exp-item{position:relative;margin-bottom:24px}
+.exp-item{position:relative;margin-bottom:20px}
 .exp-item:last-child{margin-bottom:0}
 .exp-dot{position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:var(--shadow-sm)}
 .section-alt .exp-dot{border-color:var(--bg-alt)}
-.exp-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:var(--transition)}
-.section-alt .exp-card{background:var(--bg)}
-.exp-card:hover{box-shadow:var(--shadow);border-color:var(--accent)}
-.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.exp-card h3,.exp-card h4{font-size:1.02rem;font-weight:700;color:var(--primary)}
-.exp-company{font-size:0.88rem;color:var(--accent-strong);font-weight:600;margin-bottom:3px}
-.exp-date{font-size:0.78rem;color:var(--text-light);font-weight:500}
-.exp-type{font-size:0.72rem;padding:3px 10px;border-radius:50px;background:var(--accent-light);color:var(--accent-strong);font-weight:600}
-.exp-card ul{margin-top:8px}
-.exp-card li{font-size:0.88rem;color:var(--text-light);padding:3px 0 3px 18px;position:relative}
-.exp-card li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-weight:700}
+.exp-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.exp-item:last-child .exp-row{padding-bottom:0;border-bottom:0}
+.exp-row h3{font-size:1.02rem;font-weight:700;color:var(--primary)}
+.exp-company{font-size:0.88rem;color:var(--accent-strong);font-weight:600}
+.exp-when{flex:none;text-align:right}
+.exp-date{display:block;font-size:0.88rem;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.exp-type{font-size:0.8rem;color:var(--text-light)}
+.exp-more{margin-top:24px;padding-left:32px;font-size:0.88rem;color:var(--text-light)}
+.exp-more a{color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.exp-row{display:block}.exp-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:4px;text-align:left}.exp-date{font-size:0.84rem}}
 
 /* ==========================================================
    ACHIEVEMENTS — "Selected Honours" cards (made by the script from
@@ -424,10 +424,10 @@ a.pub-inline-cite:hover,a.pub-inline-cite:focus-visible{background:#4338CA;color
 
 
 /* ==========================================================
-   FOOTER of every page (_includes/footer.html): contact details, profiles, pages, copyright
+   FOOTER of every page (_includes/footer.html): contact details, profiles, copyright
    ========================================================== */
 .footer{background:linear-gradient(135deg,#0D1620 0%,#101C28 45%,#122131 100%);color:var(--text-white);padding:60px 0 28px;font-size:.92rem;line-height:1.6}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:36px 60px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:36px 72px}
 .footer h2{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px}
 .footer a{display:inline-flex;align-items:center;min-height:36px;color:#fff;transition:color .2s}
 .footer a:hover{color:var(--accent-on-dark)}
@@ -437,12 +437,10 @@ a.pub-inline-cite:hover,a.pub-inline-cite:focus-visible{background:#4338CA;color
 .footer address{font-style:normal}
 .footer address a{font-weight:600}
 .footer address p{display:flex;align-items:baseline;margin-top:5px}
-.foot-pages ul{columns:2;column-gap:32px}
-.foot-pages li{break-inside:avoid}
 .foot-end span{white-space:nowrap}
 .foot-end{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.83rem;color:#94A3B8}
-@media(max-width:999px){.foot-grid{grid-template-columns:repeat(3,auto);justify-content:space-between}.foot-contact{grid-column:1/-1}.foot-contact>p{max-width:none}.footer a{min-height:44px}}
-@media(max-width:640px){.footer{padding:36px 0 22px}.footer a{min-height:42px}.footer h2{margin-bottom:6px}.foot-grid{grid-template-columns:1fr 1fr;gap:20px}.foot-pages{grid-column:1/-1}.foot-pages ul{column-gap:20px}.foot-end{margin-top:20px;padding:18px 56px 0 0}}
+@media(max-width:999px){.foot-grid{column-gap:48px}.footer a{min-height:44px}}
+@media(max-width:760px){.footer{padding:36px 0 22px}.footer a{min-height:42px}.footer h2{margin-bottom:6px}.foot-grid{grid-template-columns:1fr 1fr;gap:20px}.foot-contact{grid-column:1/-1}.foot-contact>p{max-width:none}.foot-end{margin-top:20px;padding:18px 56px 0 0}}
 
 /* ========== SCROLL TO TOP ========== */
 .scroll-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:var(--transition);border:none;z-index:999}
@@ -526,7 +524,7 @@ main > section,body > footer{transition:opacity .32s ease-out}
     .footer{background:none!important;padding:12px 0 0!important}
     .footer *{color:#334155!important}
     .footer nav{display:none!important}
-    .edu-card,.project-card,.exp-card,.honour-card,.ach-year,.fold,.pub-item,.activity-card,.ldr-card,.typing-card{break-inside:avoid}
+    .edu-card,.project-card,.exp-item,.honour-card,.ach-year,.fold,.pub-item,.activity-card,.ldr-card,.typing-card{break-inside:avoid}
 }
 
 /* ==========================================================

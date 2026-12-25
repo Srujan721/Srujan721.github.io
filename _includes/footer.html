@@ -1,5 +1,5 @@
 <!-- ==============================================================
-     FOOTER, at the bottom of every page: contact details, profiles, pages, copyright.
+     FOOTER, at the bottom of every page: contact details, profiles, copyright.
      "Get in Touch" on the home page and the address /#contact lead here.
      ============================================================== -->
 <footer class="footer" id="contact">
@@ -35,17 +35,6 @@
                     <!-- ADD NEW PROFILE:
                     <li><a href="https://your-link.com" target="_blank" rel="noopener"><i class="fab fa-icon-name" aria-hidden="true"></i>Platform Name</a></li>
                     -->
-                </ul>
-            </nav>
-
-            <!-- ======== PAGES — The tabs of the navbar (_data/tabs.yml) and the newest CV ======== -->
-            <nav class="foot-pages" aria-labelledby="footPages">
-                <h2 id="footPages">Pages</h2>
-                <ul>
-                    {%- for tab in site.data.tabs %}
-                    <li><a href="{{ tab.link }}">{{ tab.name }}</a></li>
-                    {%- endfor %}
-                    <li><a href="/cv/">Curriculum Vitae</a></li>
                 </ul>
             </nav>
         </div>
